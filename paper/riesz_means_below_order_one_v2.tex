@@ -11,7 +11,7 @@
 \emergencystretch=1.5em
 \raggedbottom
 \hypersetup{
-  pdftitle={A Positive Fraction of Every Drum's Modes Obeys P\'olya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20},
+  pdftitle={A Positive Fraction of Every Drum's Modes Obeys Pólya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20},
   pdfauthor={Dave Goel}
 }
 
@@ -30,7 +30,9 @@
 \title[Dirichlet Riesz means below order one]{A Positive Fraction of Every Drum's Modes Obeys P\'olya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20}
 \author{Dave Goel}
 \subjclass[2020]{Primary 35P15; Secondary 35P20, 35J05, 47A75}
-\keywords{Riesz means, Dirichlet eigenvalues, P\'olya's conjecture, Berezin--Li--Yau inequality, Weyl law, heat content, eigenvalue counting function}
+\keywords{Riesz means, Dirichlet eigenvalues, P\'olya's conjecture, Berezin--Li--Yau inequality, Weyl law, heat content, eigenvalue counting function, heat trace, sets of finite perimeter, capacity}
+
+
 
 \begin{document}
 
@@ -43,33 +45,53 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-P\'olya conjectured in 1954 that the number of Dirichlet eigenvalues of a domain up to any energy is at most the leading term of Weyl's law.
-Riesz means of order $\sigma$ replace this count by the sum of the powers $(E-\lambda_j)_+^\sigma$ over the eigenvalues $\lambda_j$ through the energy $E$, counting ties at order zero, so the conjecture is the case $\sigma=0$, and the corresponding sharp bound is classical for $\sigma\ge1$.
-For every open set of finite positive volume in every dimension, we prove this bound with strict inequality for every real order $\sigma\ge19/20$ at every positive energy.
-In dimensions at least two we also prove the stronger comparison with the Riesz means of the sequence of Weyl's predictions for the individual eigenvalues, throughout this range.
-In these dimensions each interval of ranks $[N,16N]$, $N\ge2^{24}$, contains at least $N/3200$ ranks satisfying P\'olya's individual eigenvalue bound with a quantitative gain.
-They occur in blocks of at least $N^{1-1/d}/1280$ consecutive ranks, where $d$ is the dimension.
-On an energy interval starting at the Weyl prediction of each of these ranks, the strict discrete comparison holds simultaneously at all real orders $\sigma\ge0$, including the count.
-The conjecture for every individual eigenvalue remains open.
-For $\sigma\ge1$ the deficit in the sharp bound, in units of volume, lies between one and seven times the expected loss of Dirichlet heat content at an exponentially distributed time, whose mean depends only on energy, dimension and order.
-The lower bound grows when a slit of positive capacity and volume zero is removed.
-For every nonnegative order the absolute value of this deficit is at most a universal multiple of the heat loss.
-In the proof a phase estimate for a Fourier commutator controls the excess of the eigenvalue count above the Weyl term by the deficit at order one.
-Truncating the weight of the Riesz integral on a scale depending on the dimension then gives the orders from $19/20$ to one.
-A second phase comparison with free ends bounds the count from below and gives the positive fraction of individual ranks.\footnotemark[2]
+P\'olya conjectured in 1954 that the number of Dirichlet eigenvalues up to any energy is at most the leading term of Weyl's law.
+Riesz means sum positive powers of the differences between that energy and the eigenvalues below it.
+We prove the sharp upper bound with strict inequality for every real order from 19/20 onward, at every positive energy, on every open set of finite positive volume in every dimension.
+In dimensions at least two we also bound these means by the corresponding sums for the individual Weyl predictions.
+In each interval from a sufficiently large rank to sixteen times that rank, a positive fraction of these eigenvalues exceed their predictions in long consecutive blocks.
+Our proof compares the spectral deficit with the amount of heat lost through the boundary.
+For such sets of finite perimeter in dimensions at least two, we determine when the perimeter gives the exact second term of the heat trace and of the Riesz means.
+Equality in the limiting boundary correction at a single positive order implies equality at every positive order and for both heat trace and heat content.
+The criterion measures the capacity of the part of the complement where a Gaussian average of the indicator of the set exceeds one half by any fixed margin between zero and one half.
+The conjecture for every individual eigenvalue remains open.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XFBNG.VBRMG}{mathpreprints.org/XFBNG.VBRMG} and \href{https://github.com/david44hello/paper_riesz_means_below_order_one/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 16:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25660978}{doi:10.5281/zenodo.25660978} (latest \href{https://doi.org/10.5281/zenodo.25660977}{25660977}) \textperiodcentered{} \href{https://github.com/david44hello/paper_riesz_means_below_order_one/tree/v1}{GitHub v1}
+\item \textbf{2026-12-26, 16:45 UTC} --- Part~A, first posted as \emph{Perimeter Gives the Exact Boundary Term of Heat Trace and Riesz Means Precisely When Interior Cracks Have Negligible Capacity}: \href{https://doi.org/10.5281/zenodo.25661665}{doi:10.5281/zenodo.25661665} \textperiodcentered{} \href{https://github.com/david44hello/paper_perimeter_boundary_term_capacity/tree/v1}{GitHub}
+\item \textbf{2026-12-26, 20:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25666736}{doi:10.5281/zenodo.25666736} \textperiodcentered{} \href{https://github.com/david44hello/paper_riesz_means_below_order_one/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{Lean formalization forthcoming.}
 \setcounter{footnote}{2}
 
 \section{Introduction and results}
 
+\paragraph{Main results.}
+We compare the Dirichlet eigenvalue count and its Riesz means with the predictions of Weyl's law.
+Heat loss controls the error and helps identify the boundary correction.
+
+\noindent\textit{I. Bounds at each energy.}
+On every open set of finite positive volume, the Dirichlet Riesz mean lies strictly below the sharp semiclassical bound for every order at least $19/20$ and every positive energy (Theorem~\ref{main}).
+For $d\ge2$ we compare it with the discrete Weyl sequence as well (Theorem~\ref{ds:main}).
+In these dimensions, at order zero we obtain long blocks of individual ranks with a quantitative improvement over the Weyl prediction (Theorem~\ref{br:main}).
+
+\noindent\textit{II. The boundary correction.}
+For a fixed set as above with finite distributional perimeter in $d\ge2$, the perimeter gives a sharp lower bound on the boundary correction for the heat trace and every positive Riesz order.
+Theorem~\ref{K:surf:fixed} characterizes equality by a capacity condition.
+Theorem~\ref{K:surf:moving} gives the corresponding bounds and equality criteria for sequences of domains whose averaged translation quotients at every fixed scale are asymptotic to the quotient at scale one.
+Corollary~\ref{K:surf:fixedranks} gives individual rank improvements in every fixed relative window of sufficiently large ranks, even when the capacity condition fails.
+
+The link is Corollary~\ref{lc:all}. It controls the absolute error of the count in volume units by the expected heat loss at a random time.
+Section~\ref{K:surf:transfer} uses that control to pass from heat trace asymptotics to every positive order.
+
+Part~A, whose numbers carry the letter A, contains the results of \emph{Perimeter Gives the Exact Boundary Term of Heat Trace and Riesz Means Precisely When Interior Cracks Have Negligible Capacity} (first posted December 26, 2026), which this paper replaces.
+
+\paragraph{The counting problem.}
 In 1954 P\'olya \cite{Polya} conjectured that the number of Dirichlet eigenvalues of a bounded open set
 up to any energy is at most the leading term of Weyl's law. Riesz means of order $\sigma$ replace the count by
-the sum of the powers $(E-\lambda_j)_+^\sigma$ over the eigenvalues, so the conjecture is the case $\sigma=0$.
+the sum of the powers $(E-\lambda_j)_+^\sigma$ over the eigenvalues, where $x_+=\max(x,0)$.
+At order zero we count all eigenvalues up to and including $E$, so the conjecture is the case $\sigma=0$.
 The sharp bound at one order implies it at every larger order, by integration in the energy. It is
 classical for $\sigma\ge1$ \cite{Berezin}. We prove it for $\sigma\ge19/20$ on every open set of finite
 positive volume in every dimension, and we find many individual eigenvalues that satisfy P\'olya's bound.
@@ -78,7 +100,7 @@ The conjecture itself remains open, and we do not claim that $19/20$ is optimal.
 For an open $U\subset\mathbb R^d$ of finite positive volume,
 $d\ge1$, let $\lambda_j$ be the eigenvalues of the Dirichlet
 Laplacian $A=-\Delta_U^D$, with multiplicity, and
-$N_U(E)=\#\{j:\lambda_j\le E\}$. For $E>0$ write
+$N_U(E)=\#\{j:\lambda_j\le E\}$ (the closed count). For $E>0$ write
 $d_U(E)=L_{0,d}|U|E^{d/2}-N_U(E)$ with the constant below.
 The form domain $H^1_0(U)$
 embeds compactly in $L^2(U)$ by local compactness and the
@@ -483,7 +505,7 @@ based on Blanchi's method \cite[Lemma~4 and Proposition~5]{Blanchi}.
 The idea of using
 longitudinal energy to handle the singularity on the exterior
 side of the transverse frequency sphere comes from
-\cite[Lemma~3.1]{Boundary}. Its Lemmas 3.2 and 3.3 use a
+\cite[Lemma~A3.1]{Phase}. Lemmas~A3.2 and~A3.3 there use a
 commutator for the trace and a singular value estimate on
 weighted inputs. Here we apply the joint restriction to the
 commutator of the free multiplier with a section indicator.
@@ -664,7 +686,7 @@ bounded above by
        \operatorname{Tr}T+2\operatorname{Tr}(JMJ^*T)
                           +\int_0^\infty n_+(L'-T^2-sT)\,ds .
 \]
-We detail the adaptation of \cite[Lemma~3.1]{Boundary} because
+We detail the adaptation of \cite[Lemma~A3.1]{Phase} because
 we use the entire exterior and a larger $\gamma$. Here
 $K\ge I/3$ and the unbounded multiplier in $L'$ gives a continuous
 form on $H^1_0(S)$. Thus, after the joint restriction, piecewise
@@ -1608,6 +1630,774 @@ Thus no Dirichlet mode occurs and the Weyl sum is positive.
 For orders above one use Theorem~\ref{ds:main}.
 \end{proof}
 
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Part A. Perimeter, cracks and capacity}
+{\centering\Large\bfseries Part A. Perimeter, cracks and capacity\par}\bigskip
+\setcounter{section}{0}\setcounter{theorem}{0}\setcounter{equation}{0}
+\renewcommand{\thesection}{A\arabic{section}}\renewcommand{\theHsection}{A\arabic{section}}
+
+\section{The boundary term and its equality cases}
+
+In Part~A we use energy $E$ in place of frequency $k=\sqrt E$.
+The normalized deficit $F_\sigma$, defined below, satisfies $F_\sigma(U,E)=E_\sigma(U,\sqrt E)$ for all $\sigma\ge0$.
+We keep $D_U$ for the expected loss of heat content.
+In Theorem~\ref{K:surf:fixed} and Corollary~\ref{K:surf:fixedranks}, $P$ denotes perimeter.
+In Sections~A2 and A3, $E_i$ is an approximating set and $P_i$ its perimeter.
+In Section~\ref{K:surf:ranks}, $P_x$ again denotes the Weyl prediction at rank $x$.
+
+On a bounded Lipschitz domain the Riesz means of the Dirichlet eigenvalues of every positive order have
+two-term asymptotics. The first term is proportional to the volume and the second, which is subtracted, to the
+surface area of the boundary \cite[Theorem~1.1]{KFL}. We ask when the same second term is correct on an
+open set of finite volume and finite perimeter, without any regularity of its boundary. The perimeter does
+not see a crack. If we remove a closed flat disk of codimension one from the interior of a set, then
+neither the volume nor the perimeter changes, but the perimeter no longer gives the correct boundary term. We prove that the perimeter always gives a
+sharp lower bound for the boundary correction, and that this bound is attained in the limit if and only if the interior cracks
+have negligible capacity (Theorem~\ref{K:surf:fixed}). Here the interior cracks at scale $h$ are the part of the
+complement where the average of the indicator of the set over a centered Gaussian of width $h$ exceeds one half by a fixed amount. This can
+capture more than literal cracks, for example small holes and narrow inward cusps.
+
+Let $d\ge2$. For an open set $U\subset\mathbb R^d$ of finite
+positive volume, let $A_U$ be its Dirichlet Laplacian. Its spectrum is discrete, also when $U$ is unbounded,
+because $H^1_0(U)$ embeds compactly into $L^2(U)$, see Section~1. Let
+$\lambda_j(U)$, $j\ge1$, be its eigenvalues in nondecreasing order, repeated according to
+multiplicity. Write $Q_U(t)=e^{-tA_U}$. Define
+\begin{align*}
+ J_U(t)&=|U|-(4\pi t)^{d/2}\operatorname{Tr} Q_U(t),\\
+ B_U(t)&=|U|-\langle\mathbf1,Q_U(t)\mathbf1\rangle,\\
+ D_U(t)&=|U|-\langle\mathbf1,(I+tA_U)^{-1}\mathbf1\rangle
+             =\int_0^\infty e^{-u}B_U(tu)\,du .
+\end{align*}
+Thus $B_U$ measures heat lost through the Dirichlet boundary and
+$D_U$ averages this loss at an exponential time. We use the
+variational formula
+\[
+ D_U(t)=\min_{v\in H^1_0(U)}
+             \int_U \left(|1-v|^2+t|\nabla v|^2\right).
+\]
+The Euler equation gives the minimizer $(I+tA_U)^{-1}\mathbf1$.
+For compact $K\subset\mathbb R^d$ and $h>0$, write
+\[
+ \operatorname{cap}_h(K)=\inf\left\{
+    \int_{\mathbb R^d} (|v|^2+h^2|\nabla v|^2):
+    v\in H^1(\mathbb R^d),\
+    v\ge1\ \text{a.e.\ in a neighborhood of }K\right\}.
+\]
+Let $G_h$ be the centered Gaussian density with covariance $h^2 I$.
+
+For an energy $E>0$ and an order $\sigma\ge0$ define the normalized spectral deficit
+\[
+ F_\sigma(U,E)=|U|-\frac{R_\sigma(U,E)}{L_{\sigma,d}E^{d/2+\sigma}},
+ \qquad L_{\sigma,d}=\frac{\Gamma(1+\sigma)}
+ {(4\pi)^{d/2}\Gamma(1+d/2+\sigma)} .
+\]
+Here $R_\sigma(U,E)=\sum_j(E-\lambda_j(U))_+^\sigma$ is the Riesz mean of order $\sigma$ for
+$\sigma>0$, while $R_0(U,E)$ counts eigenvalues through $E$,
+including equality. Put $a_\sigma=L_{\sigma,d-1}/(4L_{\sigma,d})$.
+Write $U^c=\mathbb R^d\setminus U$. The sets whose capacity we take below are compact, since Gaussian
+averages of finite-volume indicators are continuous and vanish
+at infinity.
+
+\begin{theorem}\label{K:surf:fixed}
+Let $d\ge2$ and let $U\subset\mathbb R^d$ be an open set of finite positive volume and finite distributional perimeter
+$P=|D\mathbf1_U|(\mathbb R^d)$, where $D\mathbf1_U$ is the distributional gradient of the indicator. Then
+\begin{align*}
+ \liminf_{h\downarrow0}\frac{J_U(h^2)}h&\ge \frac{\sqrt\pi}2 P,
+ &\liminf_{h\downarrow0}\frac{B_U(h^2)}h&\ge\frac2{\sqrt\pi}P,\\
+ \liminf_{h\downarrow0}\frac{D_U(h^2)}h&\ge P,
+ &\liminf_{h\downarrow0}\frac{F_\sigma(U,h^{-2})}h&\ge a_\sigma P
+                      \quad(\sigma>0).
+\end{align*}
+For each of these four quantities, and for each $\sigma>0$ in the last one, the limit exists and is equal to the displayed
+bound if and only if, for every fixed $0<\tau<1/2$,
+\begin{equation}\label{K:surf:capacity}
+ \operatorname{cap}_h
+ \big(U^c\cap\{G_h*\mathbf1_U\ge1/2+\tau\}\big)=o(h).
+\end{equation}
+In particular, if the limit is equal to the bound for a single positive
+Riesz order, then this holds for all positive orders and for the three heat quantities.
+\end{theorem}
+
+No regularity of the topological boundary is required. For instance,
+convex sets satisfy \eqref{K:surf:capacity} by separation. Removing a
+closed interior flat disk of codimension one leaves the Gaussian average $G_h*\mathbf1_U$
+and the perimeter unchanged but violates the capacity condition.
+The Gaussian average tends uniformly to one on the disk, whose capacity $\operatorname{cap}_h$
+is at least $2h$ times its area. Indeed on a normal half-line the
+integral of $v^2+h^2|v'|^2$ dominates $h|v(0)|^2$ by completing
+the square. Apply this on both sides and integrate over the disk.
+
+\subsection{Moving domains}
+
+For any measurable set $U$ of finite volume define
+\[
+ T_U(r)=\frac1{r\beta_d}\int_{|z|<1}|U\triangle(U+rz)|\,dz,\qquad
+ \beta_d=\int_{|z|<1}|z_1|\,dz .
+\]
+We call $T_U(r)$ the averaged translation quotient and use it as a measure of boundary size at scale $r$.
+It is positive for $r>0$ and $|U|>0$, since a nonzero integrable
+indicator has no nonzero period.
+
+\begin{theorem}\label{K:surf:moving}
+Let $d\ge2$, let $U_i\subset\mathbb R^d$, $i\ge1$, be open sets of finite positive volume and let
+$M_i=T_{U_i}(1)$. Assume
+\begin{equation}\label{K:surf:flat}
+                 T_{U_i}(r)/M_i\to1\qquad\text{for each }r>0 .
+\end{equation}
+For each $t>0$ the lower limit, as $i\to\infty$, of each of the following
+expressions is at least one.
+\begin{equation}\label{K:surf:three}
+ \frac{2J_{U_i}(t)}{\sqrt{\pi t}\,M_i},\qquad
+ \frac{\sqrt\pi\,B_{U_i}(t)}{2\sqrt t\,M_i},\qquad
+ \frac{D_{U_i}(t)}{\sqrt t\,M_i}.
+\end{equation}
+For $\sigma>0$, $E>0$ we also have
+\[
+              \liminf_{i\to\infty}
+               \frac{\sqrt E\,F_\sigma(U_i,E)}{M_i}\ge a_\sigma .
+\]
+The following conditions are equivalent.
+\begin{enumerate}
+ \item For all $0<\tau<1/2$,
+ $\operatorname{cap}_1(U_i^c\cap
+           \{G_1*\mathbf1_{U_i}\ge1/2+\tau\})=o(M_i)$.
+ \item At least one expression in \eqref{K:surf:three} tends to one at
+ some fixed $t>0$.
+ \item All three converge to one for every $t>0$.
+ \item For some fixed $\sigma>0$ and some fixed $E>0$ we have
+ $\sqrt E\,F_\sigma(U_i,E)/M_i\to a_\sigma$.
+ \item The limit in (4) holds for all $\sigma>0$ and $E>0$.
+\end{enumerate}
+More precisely, at fixed $t,E,\sigma>0$ and $0<\tau<1/2$, each of the
+differences
+\[
+ J_{U_i}(t)-\frac{\sqrt{\pi t}}2M_i,\quad
+ B_{U_i}(t)-\frac{2\sqrt t}{\sqrt\pi}M_i,\quad
+ D_{U_i}(t)-\sqrt t\,M_i,\quad
+ F_\sigma(U_i,E)-\frac{a_\sigma M_i}{\sqrt E}
+\]
+is bounded below by
+\[
+ c\,\operatorname{cap}_1(U_i^c\cap\{G_1*\mathbf1_{U_i}
+                         \ge1/2+\tau\})-o(M_i)
+\]
+with $c>0$ depending only on these parameters and dimension.
+\end{theorem}
+
+To see how Theorem~\ref{K:surf:fixed} follows, take $U_i=h_i^{-1}U$
+along any sequence $h_i\downarrow0$. For finite perimeter
+$T_U(r)\to P$ as $r\downarrow0$. Indeed in each direction the
+difference quotient converges to the directional variation, by
+testing against smooth functions for the lower bound and mollifying
+the segment inequality for the upper bound. Average by dominated
+convergence, using $\int_{|z|<1}|z\cdot n|\,dz=\beta_d$ for unit $n$.
+Thus $M_i\sim h_i^{1-d}P$. The three heat quantities scale by
+$h_i^{-d}$ with time replaced by $h_i^2 t$, and $F_\sigma$ by
+the same factor with energy replaced by $E/h_i^2$. The capacity
+scales by $h_i^{-d}$ with parameter $h_i$. These substitutions
+give the asserted implications, since a limit as $h\downarrow0$
+at one fixed Riesz order applies also with $h_i/\sqrt E$ in place
+of $h_i$ for each fixed $E>0$.
+
+
+Section~\ref{K:surf:ranks} gives a consequence for individual eigenvalues, which does not need the capacity condition. For every fixed open set of finite
+positive volume and finite perimeter, all fixed $b>1$ and $0<\epsilon<1/2$ and all large $N$, a positive
+fraction of the ranks $j$ in $[N,bN]$ have an eigenvalue above the prediction of Weyl's law for the larger rank that is obtained
+from $j$ by adding $1-\epsilon$ times the predicted perimeter correction to the count (Corollary~\ref{K:surf:fixedranks}).
+
+\subsection{Background and method}
+
+On bounded Lipschitz domains the two-term expansion for every
+positive order is due to Frank and Larson \cite[Theorem~1.1]{KFL}. Together with
+Theorem~\ref{K:surf:fixed} it shows that every nonempty bounded open set with Lipschitz boundary satisfies \eqref{K:surf:capacity}.
+For arbitrary open sets, \cite[Theorem~1.3]{Sums} gives one
+quarter of the expected Dirichlet correction for orders at
+least one. The lower semicontinuity theorem in \cite[Theorems~1.2
+and 1.4]{Shapes} yields the full coefficient at orders at least
+$3/2$ and a possibly smaller positive one from order one.
+That theorem allows all sequences of open sets of bounded volume that converge locally in measure, at energies tending to infinity. For the count itself on a fixed set of finite perimeter, \cite[Theorem~A4.1]{Phase} gives
+a positive dimensional multiple of the perimeter correction at all high frequencies. Here we obtain the sharp coefficient at
+every positive order and characterize equality. The
+geometric hypothesis \eqref{K:surf:flat} imposes control at the
+wavelength scale. We neither compute the smallest possible boundary term for
+arbitrary varying domains nor deduce a pointwise two-term law
+for the counting function.
+
+The argument has three steps. First, near constancy of a
+translation quotient forces almost every unit-scale boundary
+profile, measured using an approximating perimeter, to look
+like a half-space. A single Gaussian level set then gives a
+comparison for Brownian paths and bridges. Second, a
+bound on $|F_0|$ from Corollary~\ref{lc:all} permits passage from heat
+trace to all positive orders. For a fixed set, Frank and Larson \cite[Theorem~6.1]{KFL} deduce
+two-term asymptotics of Riesz means from those of the heat trace, for orders at least two and, given a remainder estimate at one
+lower order, for all orders above that one. We need the passage for sequences of sets.
+ Finally, at unit energy, a compact obstacle satisfying the interior half-ball condition of
+Proposition~\ref{K:surf:obstacle} lowers each positive-order Riesz sum by at least a positive multiple of its capacity. We prove this by projecting
+low modes of a slightly larger set onto modes of the original
+domain. The comparison also gives the individual eigenvalue
+estimates in Section~\ref{K:surf:ranks}.
+
+
+\section{Translation quotients and smoothed profiles}
+
+Assume \eqref{K:surf:flat} and usually suppress the index $i$.
+Write $M=M_i$, $V=|U_i|$. Use $T_f$ also for integrable
+functions with the $L^1$ difference in place of the symmetric
+difference. For $t,r>0$,
+\begin{equation}\label{K:surf:step}
+ \sup_{|z|\le t}\|f(\cdot+z)-f\|_1\le C_d(r+t)T_f(r),\qquad
+ |T_f(t)-T_g(t)|\le C_d t^{-1}\|f-g\|_1 .
+\end{equation}
+For $|z|\le r/2$ average the triangle inequality over the two
+steps $y,z-y$ with $|y|<r/2$. Subdivision gives the rest of
+the first estimate. The second follows by the triangle inequality.
+Also $T_f(t)\le |Df|(\mathbb R^d)$ by integration along segments
+and mollification. Since $T_U(t)\le C_d V/t$ and $t$ can be
+arbitrarily large in \eqref{K:surf:flat}, $M=o(V)$. Some shift of
+length at most $C_d V^{1/d}$ has symmetric difference at least
+$V$, by averaging the overlap on a ball of volume $2V$. Thus
+$V\le C_d(1+V^{1/d})M$ by \eqref{K:surf:step} and both $V,M$
+tend to infinity.
+
+Choose $r=r_i\downarrow0$ sufficiently slowly that $T_U(r)\sim M$.
+Convolve $\mathbf1_U$ with a smooth probability kernel scaled
+to a ball of radius $l=\sqrt r$, obtaining $v$. We have
+\[
+ \|v-\mathbf1_U\|_1\le C_d l M,\qquad
+ \|\nabla^2 v\|_1\le C_d M/l,\qquad
+ \|\nabla v\|_1\le T_v(r)+C_d r\|\nabla^2v\|_1\le(1+o(1))M .
+\]
+Use \eqref{K:surf:step}, subtracting the constant translate for
+each second derivative of the kernel. For the last bounds
+use Taylor expansion with integral remainder in the translation
+quotient, then convolution contraction. Coarea supplies a level
+between $\sqrt l$ and $1-\sqrt l$ with superlevel $E_i$ satisfying
+\[
+       |E_i\triangle U_i|=o(M_i),\qquad P_i=P(E_i)\sim M_i .
+\]
+Indeed coarea gives the upper bound $(1+o(1))M_i$ on perimeter,
+and the discrepancy is bounded by $l^{-1/2}\|v-\mathbf1_U\|_1$.
+Use $P_i\ge T_{E_i}(1)$ and \eqref{K:surf:step} for the lower bound.
+In particular $T_{E_i}(t)\sim P_i$ at every fixed $t>0$.
+
+Put $u=\mathbf1_{E_i}$, $Du=n\mu$ with $\mu=|Du|$ and $|n|=1$
+$\mu$-almost everywhere. Here $n$ points inward. Let
+$f_b=G_b*u$, $f=f_1$, $g=G_1*\mathbf1_U$, and $G=G_1$.
+Let $\phi,\Phi$ denote the standard Gaussian density and
+distribution function on the line. For each fixed $b>0$,
+\begin{equation}\label{K:surf:sat}
+                 \|\nabla f_b\|_1=P_i-o(P_i).
+\end{equation}
+Indeed $\|f_b-u\|_1\le C_d bP_i$ by the segment bound. Thus
+$\|\nabla f_b\|_1\ge T_{f_b}(t)\ge T_{E_i}(t)-C_d b P_i/t$.
+Take the lower limit after division by $P_i$ and then send
+$t$ to infinity. The reverse bound follows by convolution.
+
+\subsection{Orientation}
+
+For a radial weight $K(z)$ equal to $G(z)$ or $\Delta G(z)$ we have
+\begin{equation}
+ P_i^{-1}\int K(z)\int |u(x)-u(x-z)|\,dx\,dz
+                       \longrightarrow\int K(z)|z_1|\,dz.\label{K:surf:radial}
+\end{equation}
+This holds first for indicators of centered balls by the hypothesis, then for continuous radial weights by approximation in $L^1(|z|\,dz)$ and the bound $P_i|z|$ for the inner integral.
+
+We need actual control of the orientation of a typical tangent plane. Integration by parts gives
+\[
+  P_i^{-1}\int n(y)\cdot\nabla f(y)\,d\mu(y)
+   = (2P_i)^{-1}\int \Delta G(z)\int |u(x)-u(x-z)|\,dx\,dz
+                      \longrightarrow \phi(0).
+\]
+Here $\int\Delta G=0$, and the last calculation uses the second derivative of $|z_1|$. At each such $y$ the shortfall from $\phi(0)$ on the left before averaging equals
+\[
+ \int |z\cdot n(y)|G(z)
+         |u(y+z)-\mathbf1_{\{z\cdot n(y)>0\}}|\,dz.
+\]
+Thus on every fixed ball of radius $R$ the error of the tangent half-space in $L^1$, averaged in $\mu/P_i$, tends to zero. Discard the strip $|z\cdot n(y)|\le a$ at cost $O_R(a)$, then let $a\downarrow0$. By convolution and Gaussian tails, on every fixed ball of shifts $z$, $f(y+z)$ and $\nabla f(y+z)$ approach $\Phi(z\cdot n(y))$ and $\phi(z\cdot n(y))n(y)$ uniformly in the shifts in mean with respect to $\mu/P_i$.
+
+The identical reasoning for convolution at scale $b>0$ gives
+uniform convergence in mean on each bounded set of shifts to
+$\Phi(z\cdot n(y)/b)$ and $b^{-1}\phi(z\cdot n(y)/b)n(y)$,
+respectively.
+
+\subsection{Integrating the profile}
+
+Let $F:[0,1]\to[0,1]$ be smooth, zero near zero and one near
+one. To compute $\int|\nabla F(f)|^2$ insert $\nabla f=G*Du$ in one factor. After division by $P_i$ this gives the $\mu/P_i$ average of
+\[
+  \int G(z) F'(f(y+z))^2\, n(y)\cdot\nabla f(y+z)\,dz.
+\]
+The limit is $\int \phi(t)^2 F'(\Phi(t))^2\,dt$, by the preceding convergence and rotation invariance.
+
+To compute the mass term consider any bounded continuous $p$ vanishing near one and $q$ vanishing near zero. We claim
+\begin{equation}
+ \begin{split}
+ P_i^{-1}\int\big(u\,p(f)+(1-u)q(f)\big)
+   \ \longrightarrow\ \int_0^\infty p(\Phi(t))dt+\int_{-\infty}^0 q(\Phi(t))dt .
+ \end{split}\label{K:surf:level}
+\end{equation}
+For the first term put $\psi(v)=p(v)/(1-v)$, extended by zero at one. Insert the convolution for $1-f$. This gives the integral in $G(z)dz$ of
+\[
+       P_i^{-1}\int (u(x)-u(x-z))_+\psi(f(x))\,dx.
+\]
+For each $z$ the measure with density $(u(x)-u(x-z))_+$ is dominated by the positive measure acting on a test $a$ by
+\[
+          \int (z\cdot n(y))_+\int_0^1 a(y+lz)\,dl\,d\mu(y).
+\]
+Indeed before positive parts this is the identity for the signed difference by differentiation of translated smooth tests. The averaged excess mass is $o(P_i)$ by \eqref{K:surf:radial} with $K=G$, since the positive and negative differences have equal integrals, and the Gaussian mean of $(z\cdot n)_+$ is $\phi(0)$. We may therefore replace the first measure by the second and use the oriented convergence. This gives
+\[
+  \int_0^\infty \phi(a)\int_0^a \psi(\Phi(t))\,dt\,da
+      =\int_0^\infty p(\Phi(t))\,dt.
+\]
+The negative difference gives the other term with $q(v)/v$ and the negative half-line. This proves \eqref{K:surf:level}.
+
+In particular $O=\{f>1/2\}$ satisfies $|O\triangle U|=o(M)$.
+Indeed bound the mismatch of $u$ with $\mathbf1_O$ by
+continuous majorants of the two step errors in \eqref{K:surf:level}.
+Their limiting integrals approach zero as the transition widths
+shrink, since $\Phi$ crosses $1/2$ at a single point. Now use
+$|U\triangle E_i|=o(M)$.
+
+Taking $p=(1-F)^2$, $q=F^2$ and using the gradient calculation
+gives, for any $s>0$,
+\begin{equation}\label{K:surf:test}
+ \frac{\|F(g)-\mathbf1_U\|_2^2+s\|\nabla F(g)\|_2^2}{M}
+ \ \longrightarrow\
+ \int_{\mathbb R}\left(|F(\Phi(t))-\mathbf1_{\{t>0\}}|^2+
+                        s|(F\circ\Phi)'(t)|^2\right)dt .
+\end{equation}
+Indeed replacing $u,f$ by $\mathbf1_U,g$ changes the numerator
+by $o(M)$, by $L^1$ bounds on the change of the indicator and
+of its convolution and first derivatives, and uniform boundedness
+of the factors.
+
+
+\section{Paths meeting the boundary}
+
+We first evaluate the exit loss for the smoothed set $O$ along
+an arbitrary continuous path starting at zero.
+Let $Z$ be a compact connected set of displacements containing zero, $R=\max_Z |z|$. Set
+\[
+  Q_i(x)=\mathbf1_{\{f(x)>1/2,\ \min_{z\in Z} f(x+z)\le1/2\}},
+       \qquad b=1+R,\qquad K=G_b*\mu .
+\]
+Then $Q_i\le C_d b^d K$. In fact whenever $Q_i(x)=1$ there is $z\in Z$ with $f(x+z)=1/2$. At a fixed sufficiently large radius around $x+z$ both phases have volume bounded below by the Gaussian formula. The relative isoperimetric inequality gives a fixed positive lower bound on $\mu$ in that ball. The Gaussian $G_b(x-\cdot)$ is at least $c_d b^{-d}$ there.
+
+Put $a_i=\min(C_d b^d,Q_i/|\nabla f_b|)$, using the first value at positive numerator and zero denominator and zero at zero numerator. Since $|\nabla f_b|\le K$,
+\[
+ \left|\int Q_i-\int a_i K\right|
+              \le C_d b^d\int(K-|\nabla f_b|)=o_Z(P_i)
+\]
+by \eqref{K:surf:sat}. Now $\int a_i K$ is the integral against $d\mu(y)$ of $\int G_b(v)a_i(y+v)\,dv$. For each normal $n=n(y)$ the corresponding flat ratio is
+\[
+  \frac{\mathbf1_{\{0<v\cdot n\le m_Z(n)\}}}
+            {b^{-1}\phi(v\cdot n/b)},\qquad
+                 m_Z(n)=\max_{z\in Z}(-z\cdot n).
+\]
+It is already bounded by the truncation level $C_d b^d$ after increasing $C_d$. The integral of this ratio against $G_b$ equals $m_Z(n)$ by integrating perpendicular variables first.
+
+Replacing $a_i$ by the flat ratio in the double integral costs $o_Z(P_i)$. To check this, discard large $|v|$ by the truncation and Gaussian tails. On the remaining ball the model denominator is bounded away from zero, and the two indicators agree under uniform convergence outside thin strips about $v\cdot n=0$ and $v\cdot n=m_Z(n)$. The Gaussian measures of those strips tend uniformly to zero with their thickness. Use the two local convergence statements above in mean over centers, on the ball enlarged by $R$. This proves
+\begin{equation}
+              \int Q_i=\int m_Z(n)\,d\mu+o_Z(P_i),\qquad
+              \int Q_i\le C_d(1+R)^d P_i .\label{K:surf:path}
+\end{equation}
+
+\subsection{Both heat coefficients}
+
+Use the range $Z$ of Brownian motion with generator $\Delta$ up to time $t$, or that of its bridge from zero to zero in the same time. The mean of $\int Q_i$ is respectively $B_{O}(t)$ or $J_{O}(t)$ by killing. For completeness, on smooth bounded sets the stopped
+heat equation gives the killed semigroup by applying It\^o's
+formula to a backward heat solution with smooth compactly
+supported terminal data and zero boundary values. Conditional
+on its midpoint, a bridge from an interior $x$ to itself consists
+of two independent bridges from $x$ to that midpoint, the second
+one run in reverse. The midpoint density is the square of the
+free kernel at half time divided by its diagonal at full time.
+Multiplying by the two conditional survival probabilities and
+integrating gives the integral of the square of the killed kernel
+at half time divided by the same free diagonal. This is precisely
+the normalized Dirichlet diagonal by the semigroup identity.
+For arbitrary open sets use increasing smooth bounded exhaustion.
+A continuous path staying inside has compact range inside a
+single member. The resolvents converge strongly by variational
+projection onto increasing form subspaces with dense union,
+hence the heat operators converge strongly by the continuous
+functional calculus. The traces converge by min--max and
+compact approximation of each finite-dimensional trial space,
+using monotone convergence of the eigenvalue sums. Both ranges have Gaussian maximum tails. For the motion the mean of $m_Z(n)$ is $2\sqrt{t/\pi}$, and for the bridge it is $\sqrt{\pi t}/2$ since the tail at $a>0$ is $e^{-a^2/t}$ by reflection. Both are independent of $n$. Thus \eqref{K:surf:path} gives the sharp coefficients on $O$ by dominated convergence.
+
+For a lower bound on the actual set $U_i$ take finitely many path displacements $z_j$, including zero. The volume lost by checking just these points is the integral of
+$\max_j(\mathbf1_{U_i}(x)-\mathbf1_{U_i}(x+z_j))$. For each fixed number of points replacing $U_i$ by $E_i$ costs $o(M_i)$. Convolution by $G_a$ and Jensen give the lower bound
+\[
+ \int\max_j(-z_j\cdot\nabla f_a(x))\,dx
+                         -C_d P_i a^{-1}\sum_j |z_j|^2 -o(M_i),
+\]
+by Taylor with integral remainder and $\|\nabla^2 f_a\|_1\le C_d P_i/a$. For either probability law use fixed dyadic times. By rotation invariance the expectation of the first term equals $\int|\nabla f_a|$ multiplied by the expected maximum of the negative first coordinate over those times. First pass to the lower limit over $i$, then let $a\to\infty$ in \eqref{K:surf:sat}, then increase the grids. This yields both sharp lower limits on $U_i$.
+
+Consequently, any open set $S=S_i\supset U_i\cup O$ with
+$|S\setminus O|=o(M)$ has both sharp heat limits. Indeed
+\eqref{K:surf:step} gives the same translation hypothesis so
+the lower bounds just proved apply to $S$. For upper bounds
+use monotonicity of survival from $O$, paying at most the
+added volume. This applies in particular to $S=U_i\cup O$.
+Fatou's lemma gives the stated lower limit for $D_U$. On $S$ use
+dominated convergence since $B_S(t)$ is increasing and concave
+in $t$ by spectral expansion, so
+$B_S(t)\le \max(1,t)B_S(1)$. The constant equals
+$2\Gamma(3/2)/\sqrt\pi=1$.
+
+
+\section{From heat trace to all positive orders}\label{K:surf:transfer}
+
+Let $\nu=d/2$. We record the estimates from Theorems~\ref{ht:comparison},
+\ref{ds:main} and \ref{lc:main}, Corollaries~\ref{ht:trace} and \ref{lc:all} that we use.
+For any finite positive volume open set $Y$,
+\begin{align}
+ D_Y(t/6)&\le J_Y(t)\le7D_Y(t/6),\label{K:surf:hbound}\\
+ |F_0(Y,E)|&\le616 D_Y(d/(12E)),&
+ F_0(Y,E)&\le32 F_1(Y,E).\label{K:surf:count}
+\end{align}
+In the last bound the count estimate from Theorem~\ref{lc:main}
+uses time $(d+2)/(12E)$, at which the loss is at most $F_1$.
+For orders at least one and energies strictly above the first
+Weyl prediction, the discrete Weyl comparison is strict.
+All estimates use Dirichlet conditions. In particular
+$D_Y(s)\le\max(1,s/t)D_Y(t)$ by the variational formula.
+
+Consider a sequence $Y_i$ with the sharp limit for $J$ in
+\eqref{K:surf:three} for every $t>0$. In particular $D_{Y_i}(1)=O(M_i)$.
+Then $F_0(Y_i,x)/M_i=O(1+x^{-1})$. Against every function of
+$L^1((0,\infty),(1+x^{-1})dx)$ we have
+\begin{equation}\label{K:surf:weak}
+                 F_0(Y_i,x)/M_i\ \longrightarrow\ a_0 x^{-1/2}
+\end{equation}
+in the sense of integration with respect to $dx$. Indeed against
+\[
+             k_t(x)=t^{\nu+1} x^\nu e^{-tx}/\Gamma(\nu+1)
+\]
+the integral on the left is $J_{Y_i}(t)/M_i$, by integrating
+the count, and on the right it is $\sqrt{\pi t}/2$. The span
+of these tests even for positive integer $t$ is dense in the
+indicated space. An annihilating bounded function $h$ would
+give a finite signed measure
+$h(x)(1+x^{-1})x^\nu e^{-x}dx$ whose image on $[0,1]$ under
+$x\mapsto e^{-x}$ annihilates every polynomial. Such a measure
+vanishes, proving density by duality.
+
+For $E>0$ and $\sigma>0$, integrate against the density of $E Z$
+where $Z$ has beta parameters $\nu+1,\sigma$. The integral on the
+left is $F_\sigma(Y_i,E)/M_i$ by integrating each step, and on
+the right it is $a_\sigma/\sqrt E$. This convergence is uniform
+for $(E,\sigma)$ in compact subsets of $(0,\infty)^2$, since
+the tests vary continuously in the weighted norm. Indeed at
+$E=1$ this is dominated convergence, and dilation is strongly
+continuous by approximation by compactly supported continuous
+functions with support away from zero.
+
+This gives all positive-order limits on the containing sets $S$
+above. Domain monotonicity and $|S\setminus U|=o(M)$ now give
+the asserted lower limits on $U$ at every positive order.
+
+
+\section{The cost of an interior obstacle}\label{K:surf:cost}
+
+In this section $S$ is any open set of finite positive volume,
+$U\subset S$ is open and $K\subset S\setminus U$ is compact.
+Allow $U=\varnothing$ with zero spectral sums. Put
+$C=\operatorname{cap}_1(K)$ and $Z_\sigma=R_\sigma(S,1)-R_\sigma(U,1)$.
+All statements are at energy one. They apply at energy $E>0$
+by dilation by $\sqrt E$, with the Riesz sum multiplied by $E^\sigma$
+on returning to the original domain.
+
+\begin{proposition}\label{K:surf:obstacle}
+For every $\delta>0$ there exist $L=L(d,\delta)>1$ and $c_{d,\delta}>0$ with the following
+property. Let $S\subset\mathbb R^d$ be open of finite positive volume, let $U\subset S$ be open and $K\subset S\setminus U$ compact, and put
+$C=\operatorname{cap}_1(K)$ and $Z_\sigma=R_\sigma(S,1)-R_\sigma(U,1)$. Suppose for each $x\in K$ there exists a unit vector $n$
+such that
+\begin{equation}\label{K:surf:ball}
+      B_L(x)\cap\{y:(y-x)\cdot n>-\delta\}\subset S ,
+\end{equation}
+where $B_L(x)$ is the ball of radius $L$ about $x$. Then for all $\sigma>0$,
+\begin{equation}\label{K:surf:ocost}
+ Z_\sigma\ge c_{d,\delta}\sigma\,2^{-\max(\sigma-1,0)} C .
+\end{equation}
+The upper bounds do not need \eqref{K:surf:ball}. If $K\subset S$ is any compact set and $U=S\setminus K$, then
+\[
+  Z_\sigma\le
+  \begin{cases}
+     C_d C,&\sigma\ge1,\\
+     C_d C^\sigma(D_S(1)+C)^{1-\sigma},&0<\sigma<1.
+  \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.}
+Write $m(t)=R_0(S,t)-R_0(U,t)$ and let $v_j$ denote an orthonormal Dirichlet eigenbasis of $S$ with eigenvalues $\lambda_j$. Take $a=1/4$, $b=1/2$. Under \eqref{K:surf:ball}, $\sum_{\lambda_j\le a}|v_j(x)|^2\ge c_{d,\delta}>0$ for $x\in K$. Indeed the diagonal heat kernel at $x$ in the tangent half-space in \eqref{K:surf:ball} is $(4\pi t)^{-d/2}(1-e^{-\delta^2/t})$. At a sufficiently large fixed $t$ it exceeds four times the upper bound $e^{-at/2}(2\pi t)^{-d/2}$ for the tail above $a$ on $S$. Cutting by the ball loses at most half the half-space value for sufficiently large $L$ by the Brownian bridge maximum bound. Use monotonicity from the cut half-space and the heat kernel expansion. In detail, the diagonal expansion
+follows by expanding the kernel row at half time in the eigenbasis,
+using interior continuity. The high modes cost at most
+$e^{-at/2}$ times the diagonal at half time, and the remaining
+heat weights are bounded above by one.
+
+Let $P$ project in $L^2(S)$ onto the extended modes of $U$ strictly below $b$. For $J=\int_0^b m$ the first-mean identity, obtained by writing $R_1(U,b)$ as
+the trace of $b-A_S$ in forms on the range of $P$, gives
+\[
+ J=\sum_{\lambda_j<b}(b-\lambda_j)\|(I-P)v_j\|_2^2
+                +\sum_{\lambda_j>b}(\lambda_j-b)\|Pv_j\|_2^2 .
+\]
+The first sum controls the squared $L^2$ error through $a$ with factor four. The sum of squared gradient errors through $a$ is at most $b$ times that squared error plus the second sum by expanding in the $S$ eigenbasis and applying Bessel. In fact the sum over $\lambda_j\le a$
+of the squared coefficients at a fixed $\lambda_l>b$ is
+$\sum_{\lambda_j\le a}|\langle v_j,Pv_l\rangle|^2\le
+\|Pv_l\|_2^2$. Approximate $Pv_j$ by compact smooth $w_j$ in $U$ with arbitrarily small total squared $H^1$ error. After zero extension the norm of the vector $(v_j-w_j)_{\lambda_j\le a}$ has squared $H^1$ norm at most $7J+o(1)$ and is at least $\sqrt{c_{d,\delta}}$ on $K$. By continuity near $K$ a fixed multiple tests the capacity. Thus $C\le C_{d,\delta}J$. The lower bound of $\sigma(1-t)^{\sigma-1}$ on $0<t<b$ proves \eqref{K:surf:ocost}.
+
+
+\emph{Upper bounds.}
+Here $U=S\setminus K$. Write $D=D_S(1)$.
+Take an admissible $0\le u\le1$ by clipping, and put $w=\cos(\pi u/2)$. For every normalized Dirichlet mode $v_j$ of $S$ with $\lambda_j\le1$, $wv_j\in H^1_0(U)$. Indeed $v_j$ is bounded by heat domination. Approximate in $H^1_0(S)$ by uniformly bounded compact tests converging also almost everywhere, using truncation. Multiplication by $w$ is then legitimate by dominated convergence against $|\nabla w|^2$, and vanishing on a neighborhood of $K$ allows compact approximation inside $U$. Likewise $w^2v_j$ tests the equation in $S$.
+
+For $0<t\le1$, use the trials $w v_j$ for $\lambda_j<t$. Their summed rank-one operator is a contraction, and
+\[
+ t\|wv_j\|_2^2-\|\nabla(wv_j)\|_2^2
+    =(t-\lambda_j)\|wv_j\|_2^2-\int |v_j|^2|\nabla w|^2 .
+\]
+By $1-w^2\le\pi^2 u^2/4$, $|\nabla w|\le(\pi/2)|\nabla u|$ and the local spectral density bound $e(4\pi)^{-d/2}$ we obtain, after taking the infimum over $u$,
+\[
+     0\le R_1(S,t)-R_1(U,t)\le C_d C .
+\]
+In particular if $m(t)=R_0(S,t)-R_0(U,t)$ for the inclusive counts, then $m\ge0$ by min--max and $\int_0^1 m\le C_d C$. For $\sigma>1$ integrate $m$ against $\sigma(1-t)^{\sigma-1}$. To give the claimed uniform constant, for $1<\sigma\le2$ bound this weight by two. For $\sigma\ge2$ repeat the trial estimate using the density bound $C_d t^{d/2}$ at energies below $t$. This bounds $\int_0^t m$ by $C_d t^{d/2} C$. Integration by parts gives $Z_\sigma\le C_d C$ uniformly, since $t^{d/2}\le t$ and
+$\sigma(\sigma-1)\int_0^1 t(1-t)^{\sigma-2}dt=1$.
+
+The resolvent loss $D_U(1)$ is at most $C_d(D+C)$. Test with $wv$ for $v$ the minimizer on $S$ in $[0,1]$. Indeed $1-wv=(1-v)+(1-w)v$, with $|1-w|\le (\pi/2)u$, and use the product rule. By \eqref{K:surf:count}, variational scaling and $|K|\le C$, we have $m(t)\le C_d(D+C)$ for $1/2\le t\le1$. If $C=0$ then $m=0$ a.e. on $(0,1)$ and all $Z_\sigma$ vanish. Otherwise split the integral at $1-h$, $h=C/(2(D+C))$. The earlier portion costs at most $C_d C h^{\sigma-1}$ and the later at most $C_d(D+C)h^\sigma$ for $0<\sigma<1$. This proves the upper bounds.
+\end{proof}
+
+\paragraph{Perforations with small local volume.}
+Continue with $U=S\setminus K$ and fix $\sigma>0$. Under \eqref{K:surf:ball} there is $\eta=\eta(d,\delta,\sigma)>0$ such that if every unit lattice cube contains at most volume $\eta$ of $K$, then
+\[
+           L_{\sigma,d}|U|-R_\sigma(U,1)
+              \ge L_{\sigma,d}|S|-R_\sigma(S,1)
+                   +\tfrac12 c_{d,\delta}\sigma
+                               2^{-\max(\sigma-1,0)} C .
+\]
+Indeed take $p=2d/(d-2)$ if $d>2$ and $p=4$ if $d=2$. For any admissible $u$ in the capacity test and any unit cube $Q$, $|K\cap Q|\le \eta^{1-2/p}\|u\|_{L^p(Q)}^2\le C_d\eta^{1-2/p}\|u\|_{H^1(Q)}^2$. Sum and take the infimum. Choosing $\eta$ small enough lets \eqref{K:surf:ocost} absorb the volume lost. In particular, if $R_\sigma(S,1)\le L_{\sigma,d}|S|$, then the same bound holds for $U$. Thus at positive orders this works with an arbitrarily large total obstacle volume if it is sufficiently sparse, even on sets of very large volume. The coefficient in \eqref{K:surf:ocost} degenerates as $\sigma$ decreases to zero. No such assertion for the count follows.
+
+
+\section{Detecting equality}\label{K:surf:detect}
+
+\subsection{An enlarged comparison set}
+
+Return to the notation of the moving domains in Section~A2.
+Fix $0<\tau<1/2$, let $K=U^c\cap\{g\ge1/2+\tau\}$, and put $O=\{f>1/2\}$. For each fixed $L>1$, there exists an open
+$S\supset U\cup O$ with $|S\setminus O|=o(M)$ such that for every $x\in K$ and some unit vector $e$,
+\begin{equation}
+       B_L(x)\cap\{y:(y-x)\cdot e>-\delta\}\subset S                \label{K:surf:half}
+\end{equation}
+with $\delta>0$ depending only on $\tau$. By the path comparison and Section~\ref{K:surf:transfer}, $S$ has the same translation hypothesis and the three sharp heat limits by comparison from $O$. Thus all positive Riesz means on $S$ have sharp limits.
+
+Here are details of \eqref{K:surf:half}. Choose $\delta>0$ with $\Phi(2\delta)<1/2+\tau/4$. In $\{g\ge1/2+\tau/2\}$ the volume where $f<1/2+\tau/3$ is $o(M)$ by $\|f-g\|_1=o(M)$. Choose $\alpha>0$ small depending on $L$. At $f(x)>1-\alpha$ one has $f(x+z)>1/2$ on $|z|\le 2L$, by Cauchy--Schwarz for the Gaussian likelihood ratio giving $1-f(x+z)\le e^{|z|^2/2}\sqrt{1-f(x)}$.
+
+For every fixed $\epsilon>0$, outside volume $o(M)$ on $1/2+\tau/3\le f(x)\le1-\alpha$, there exist $s\in\mathbb R$ and a unit $e$ such that
+\[
+            \sup_{|z|\le2L}|f(x+z)-\Phi(s+z\cdot e)|<\epsilon.
+\]
+Indeed on this band $u(1-f)+(1-u)f$ is bounded below. It equals the average of $|u(x)-u(x-z)|$ against $G_1(z)dz$. As in the proof of \eqref{K:surf:level}, the absolute difference measure is dominated by the integral of translates of $|z\cdot n(y)|d\mu(y)$ at $x=y+l z$, $0\le l\le1$. The contribution of $|z|>A$ is at most $\mu(\mathbb R^d)\int_{|z|>A}|z|G_1(z)dz$. For fixed $A$, the oriented profile estimate on the ball of radius $2L+A$ makes the contribution of failures $o(M)$ on the remaining shifts, by taking $s=l z\cdot n(y)$ and $e=n(y)$. Send $A$ to infinity.
+
+Take $\epsilon<\min(\tau/12,\Phi(\delta)-1/2)$. Then $s>2\delta$ and we get \eqref{K:surf:half} in $O$ with $2L, \delta$ for all points with $g\ge1/2+\tau/2$ except volume $o(M)$. For the conclusion with radius $L$ and depth $\delta/2$, a failing center of $K$ has a whole ball of fixed radius $r$ of failures for the stronger statement. Take $r<\min(L,\delta/2)$ small enough by the uniform Lipschitz bound on $g$. A maximal disjoint family of such balls has $o(M)$ members, and their doubled balls cover all failing centers. Add the balls enlarged to radius $2r+L$ to $U\cup O$. This proves \eqref{K:surf:half}, renaming the depth.
+
+
+\subsection{The cost of nonzero capacity}
+
+For any fixed $b>0$, choose $L$ in \eqref{K:surf:half} sufficiently
+large for Proposition~\ref{K:surf:obstacle} to apply after dilation
+by $\sqrt b$ with depth $\sqrt b\,\delta$. Write
+$m(x)=R_0(S,x)-R_0(U,x)\ge0$. We obtain
+\begin{equation}\label{K:surf:gap}
+ \int_0^b m(x)\,dx=R_1(S,b)-R_1(U,b)\ge c_{b,d,\tau}
+                  \operatorname{cap}_1(K).
+\end{equation}
+Indeed $\operatorname{cap}_1(\sqrt b K)=b^{d/2}
+\operatorname{cap}_{1/\sqrt b}(K)$, comparable for fixed $b$
+to $\operatorname{cap}_1(K)$ by the definition of the norm.
+For $\sigma,E>0$, take $b=E/2$. The weight
+$\sigma(E-x)^{\sigma-1}$ is bounded below by a positive constant
+on $0<x<b$, so \eqref{K:surf:gap} gives the required extra term
+for $F_\sigma(U,E)$ by the sharp limit on $S$ and the negligible
+volume change.
+
+For the three heat quantities take $b=1$. Write $v=|S\setminus U|$,
+and for $t>0$ put
+\[
+ h(t)=v+B_U(t)-B_S(t),\qquad j(t)=v+J_U(2t)-J_S(2t).
+\]
+Then
+\begin{equation}\label{K:surf:bridge}
+ 2^{1+d/2} h(t)\ge j(t)
+       =(8\pi t)^{d/2}\,2t\int_0^\infty e^{-2tx}m(x)\,dx
+       \ge c_{d,\tau,t}\operatorname{cap}_1(K).
+\end{equation}
+For the first inequality write $p,q$ for the zero-extended
+heat kernels on $S,U$ at $t$. Then $h(t)=\iint(p-q)$ and
+$j(t)=(8\pi t)^{d/2}\iint(p-q)(p+q)$ by the semigroup identity.
+Use $p\ge q\ge0$ and $p+q\le 2(4\pi t)^{-d/2}$. The equality
+in \eqref{K:surf:bridge} follows by integrating the counts,
+and the last bound uses \eqref{K:surf:gap}. Its constant may
+be chosen uniformly for $t$ in a compact interval of positive
+times. This proves the extra cost for $B,J$. Integrating
+$h(su)$ against $e^{-u}du$ gives the same conclusion for $D(s)$
+by retaining just $1\le u\le2$ and using $h\ge0$ elsewhere.
+Here we always subtract $v=o(M)$ and use the sharp limits on $S$.
+
+
+\subsection{Sufficiency of the capacity condition}
+
+Conversely assume the capacity condition of
+Theorem~\ref{K:surf:moving}. For any $s,\epsilon>0$ choose a
+smooth function $W:\mathbb R\to[0,1]$ vanishing on $(-\infty,a]$
+for some $a>0$, equal to one beyond a finite radius, with
+\[
+        \int_0^\infty((1-W)^2+s|W'|^2)\,dt\le\sqrt s+\epsilon.
+\]
+Indeed $(1-\exp(-t/\sqrt s))_+$ has energy $\sqrt s$. Translate
+slightly to the right, cut the exponential tail smoothly to one,
+and mollify at less than half the translation. Put
+$F=W\circ\Phi^{-1}$, extended by constants at the endpoints.
+Choose $0<\tau<1/2$ so $F=0$ on $[0,1/2+\tau]$. Then $F(g)$
+has compact support since $g$ vanishes at infinity.
+The set $K=U^c\cap\{g\ge1/2+\tau\}$ is likewise compact.
+Choose $0\le v_i\le1$ equal to one almost everywhere near $K$
+with $\|v_i\|_{H^1}^2=o(M)$ by the capacity assumption and
+truncation. Then $(1-v_i)F(g)$ has compact support in $U$
+and is admissible in the definition of $D_U(s)$.
+Its $H^1$ distance to $F(g)$ is $o(\sqrt M)$ since the
+multipliers $F(g)$ are uniformly bounded with bounded gradients
+for the fixed profile. By \eqref{K:surf:test} and the triangle
+inequality,
+\[
+          \limsup D_U(s)/M\le\sqrt s+\epsilon.
+\]
+Letting $\epsilon$ decrease to zero gives equality at every $s$.
+
+Take $S=U\cup O$ in the definitions of $h,j$. Its sharp
+limits and $v=o(M)$ now give
+$\int_0^\infty e^{-t} h(t)\,dt=o(M)$. Here $h\ge0$.
+The functions $B_U/M$ and $B_S/M$ are increasing and concave
+and uniformly bounded on compact time intervals, since
+$B_U(t)\le e D_U(t)$ and likewise for $S$. Thus $h/M$ is
+equicontinuous on compact subintervals of $(0,\infty)$, giving
+$h(t)/M\to0$ at each positive time. By the first inequality
+in \eqref{K:surf:bridge} this gives $j(t)/M\to0$ as well.
+Consequently $U_i$ have all three sharp heat limits.
+Section~\ref{K:surf:transfer} gives every positive spectral order,
+completing the proof of Theorem~\ref{K:surf:moving}.
+
+
+\section{Individual ranks in every fixed relative window}\label{K:surf:ranks}
+
+Recall $\nu=d/2$. Set $L=L_{0,d}$, $A_\sigma=a_\sigma$, $A=a_0$, and
+$V_i=|U_i|$. We use the record argument of Section~\ref{rk:section}
+on the larger sets constructed above. Their sharp leading
+correction lets us work in arbitrarily short fixed relative
+windows without requiring equality for the original sets.
+
+\begin{theorem}\label{K:surf:individual}
+Let $d\ge2$ and let $U_i\subset\mathbb R^d$ be open sets of finite positive volume $V_i$ that satisfy \eqref{K:surf:flat}, with
+$M_i=T_{U_i}(1)$. Let $\nu=d/2$, $L=L_{0,d}$, $A=a_0$ and $A_\sigma=a_\sigma$. Put $N_i=L V_i$, $P_x=(x/N_i)^{1/\nu}$, which is the prediction of Weyl's law for the eigenvalue of rank $x$ of $U_i$, and
+\[
+                q_i(x)=\frac{A M_i}{V_i\sqrt{P_x}} .
+\]
+For every $b>1$ and $0<\epsilon<1/2$, for all large $i$ there are disjoint blocks of consecutive integers in $[N_i,bN_i]$ with at least
+\begin{equation}
+ \frac{\epsilon(b-1)N_i}{4096}\quad\text{integers altogether and at least}
+ \quad \frac{\epsilon N_i q_i(bN_i)}{16}\quad\text{integers per block}.  \label{K:surf:r2}
+\end{equation}
+Every such integer $j$ satisfies
+\begin{equation}
+        \lambda_j(U_i)>P_{j(1+(1-\epsilon)q_i(j))}.                    \label{K:surf:r3}
+\end{equation}
+For all $E$ in the closed interval from $P_j$ to this last prediction and all real $\sigma\ge0$ we have
+$R_\sigma(U_i,E)<\sum_{n\ge1}(E-P_n)_+^\sigma$, where for $\sigma=0$ the right side is the number of $n\ge1$ with $P_n\le E$. For these $E$ we also have
+\begin{equation}
+             F_\sigma(U_i,E)\ge
+                        \frac{\epsilon}{8} A_\sigma M_i E^{-1/2}
+                                       \quad(0\le\sigma\le1).         \label{K:surf:r4}
+\end{equation}
+For every such $j$, $j q_i(j)=\tfrac14 L_{0,d-1}M_i P_j^{(d-1)/2}$ is the usual perimeter correction to the count at energy $P_j$, with $M_i$ in place of the perimeter.
+
+\end{theorem}
+
+\begin{corollary}\label{K:surf:fixedranks}
+Let $d\ge2$ and let $U\subset\mathbb R^d$ be open of finite positive volume $V$ and finite distributional perimeter $P$. Put $P_x^U=(x/(L_{0,d}V))^{2/d}$, the prediction of Weyl's law for the eigenvalue of rank $x$ of $U$. For every $b>1$ and $0<\epsilon<1/2$ and all sufficiently large $N$, at least $\epsilon(b-1)N/8192$ integers $j$ in $[N,bN]$ satisfy
+\[
+ \lambda_j(U)>P^U_{\,j+(1-\epsilon)c(j)},\qquad c(j)=\tfrac14L_{0,d-1}P\,(P_j^U)^{(d-1)/2}.
+\]
+\end{corollary}
+
+Here $c(j)$ is the usual perimeter correction to the count at energy $P_j^U$, and $c(j)=j\,AP/(V\sqrt{P_j^U})$. To deduce the corollary, let $N\to\infty$ through real values and use $U_i=kU$, $k=(N/(LV))^{1/d}$. By the translation formula for variation, $T_U(r)\to P$ as $r\downarrow0$. Indeed the directional difference quotient tends to directional total variation by duality with test functions and the segment upper bound, and averaging gives the chosen normalization. Thus \eqref{K:surf:flat} holds and $M_i\sim k^{d-1}P$. On returning to $U$, the factor $q_i(j)$ in \eqref{K:surf:r3} is asymptotic uniformly in the window to $A P/(V\sqrt{P_j^U})$, where $P_j^U=(j/(LV))^{1/\nu}$. One may use this last exact factor with $1-\epsilon$ in \eqref{K:surf:r3} by starting with $\epsilon/2$, which halves both lower bounds in \eqref{K:surf:r2} and the constant in \eqref{K:surf:r4}. This proves the corollary. Even without finite perimeter, the same assertion with $P$ replaced by $T_U(1/k)$ follows directly when $T_U$ is slowly varying at zero, that is, $T_U(cr)/T_U(r)\to1$ for every fixed $c>0$ as $r\downarrow0$. This allows divergence to infinity.
+
+\begin{proof}[Proof of Theorem~\ref{K:surf:individual}]
+Use $S_i=U_i\cup O_i$, where $O_i$ denotes the set $O$ for
+the $i$th index. By Section~\ref{K:surf:transfer} we have
+\begin{equation}
+ \frac{F_\sigma(S_i,E)}{M_i}\longrightarrow A_\sigma E^{-1/2}
+                                      \qquad(\sigma>0).              \label{K:surf:r5}
+\end{equation}
+Consequently
+\begin{equation}
+ \widehat F_\sigma(E)=V_i-
+           \frac{R_\sigma(S_i,E)}{L_{\sigma,d}E^{\nu+\sigma}},
+ \qquad
+ \frac{\widehat F_\sigma(E)}{M_i}\longrightarrow A_\sigma E^{-1/2}
+                   \qquad(\sigma>0) .                                \label{K:surf:r6}
+\end{equation}
+Convergence is uniform on compact subsets of $(0,\infty)^2$ in $(\sigma,E)$ by norm compactness of the beta tests. We deliberately use $V_i$ instead of $|S_i|$ in \eqref{K:surf:r6}. This changes each normalized deficit by $o(M_i)$ and gives $F_\sigma(U_i,E)\ge\widehat F_\sigma(E)$ by monotonicity, also at zero with the closed count.
+
+\paragraph{Records in a compact energy range.}
+
+Suppress the index $i$ on $N_i,M_i,V_i,q_i$. Put $\rho=\nu+1/2$,
+\[
+ H(E)=L_{1,d} E^{\nu+1}\widehat F_1(E),\qquad
+ f(t)=\frac{H(t^{1/\nu})}{L A M}
+             -(1-\epsilon/8)\frac{t^{1+1/d}}{\rho},\qquad
+ m(t)=\max_{1/2\le s\le t} f(s).
+\]
+Since $L_{1,d} A_1=L A/\rho$, both $f$ and $m$ converge uniformly on $[1/2,b]$ to $\epsilon t^{1+1/d}/(8\rho)$ by \eqref{K:surf:r6}. The two functions are Lipschitz there for each $i$. On the middle half $J$ of $[1,b]$ let $B$ be the points where $m'>0$, both derivatives exist and $t^{1/\nu}$ is off the spectrum of $S_i$. There $m=f$ and $m'=f'$, so $t$ is a record of $f$, that is, $f(s)\le f(t)$ for $1/2\le s\le t$. Writing $E=t^{1/\nu}$ and $x=tN$ we get
+\begin{equation}
+  \widehat F_0(E)\ge(1-\epsilon/8)A M E^{-1/2},\qquad
+          0<t^{-1/d}m'(t)\le64/\nu .                                 \label{K:surf:r7}
+\end{equation}
+Off the spectrum $H'(E)=L E^\nu\widehat F_0(E)$. Thus the first term of $f$ has derivative $E\widehat F_0(E)/(\nu A M)$. For the upper bound use \eqref{K:surf:count} to bound $\widehat F_0(E)\le32 F_1(S_i,E)$, then \eqref{K:surf:r5} uniformly and $A_1/A\le4/3$. Integrating $t^{-1/d}m'(t)$ on $J$ by parts gives $(\epsilon/(8\nu)+o(1))|J|$ by the uniform convergence, since $(1+1/d)/\rho=1/\nu$. Consequently $|B|\ge(\epsilon/1024-o(1))(b-1)$.
+
+For $t\in B$ and $2^{-1/\nu} E\le u\le E$ this record property gives
+\begin{equation}
+ H(u)-H(E)\le(1-\epsilon/8)\frac{L A M}{\rho}(u^\rho-E^\rho)           \label{K:surf:r8}
+\end{equation}
+since $u^\nu\ge1/2$. For $0<\sigma<1$, compare with the derivative of $G(u)=(1-\epsilon/8)L A M u^\rho/\rho$ in the integral with weight $\sigma(E-u)^{\sigma-1}$. Integration by parts gives
+\begin{multline}
+ L_{\sigma,d}E^{\nu+\sigma}\widehat F_\sigma(E)
+ -(1-\epsilon/8)L_{\sigma,d} A_\sigma M E^{\rho+\sigma-1}\\
+ = \sigma E^{\sigma-1}(H(E)-G(E))
+   +\sigma(1-\sigma)\int_0^E
+      \frac{H(E)-G(E)-H(u)+G(u)}{(E-u)^{2-\sigma}}\,du .               \label{K:surf:r9}
+\end{multline}
+The constant difference term matches the lower endpoint since $H(0)=G(0)=0$. The numerator is $O(E-u)$ near $E$. The first term is positive for large $i$ by \eqref{K:surf:r6}, and \eqref{K:surf:r8} gives a nonnegative integrand on the terminal part. On $[0,2^{-1/\nu}E]$ the negative contribution is bounded in magnitude by $C_{d,b}\sigma M$. Indeed $H(u)$ is at most the corresponding unnormalized deficit of order one of $S_i$, which is $O_{d,b}(M u^\nu)$ there by \eqref{K:surf:r5} at one and Theorem~\ref{ht:comparison}, which gives $F_1(S_i,u)\le(1+6/u)F_1(S_i,1)$. Thus for some $0<\delta\le\epsilon/8$ depending only on $d,b,\epsilon$, including zero by \eqref{K:surf:r7},
+\[
+             \widehat F_\sigma(E)\ge(1-\epsilon/6)A_\sigma M E^{-1/2}
+                                           \qquad(0\le\sigma\le\delta).
+\]
+
+For each $x=tN$ so obtained take the interval
+\[
+             [x(1-(1-\epsilon/2)q(x)),\ x(1-(1-3\epsilon/4)q(x))] .
+\]
+Its integers satisfy $j>R_0(S_i,P_x)$ and $j(1+(1-\epsilon)q(j))\le x$ for large $i$ by \eqref{K:surf:r7} and $q(j)/q(x)\to1$ uniformly. This proves \eqref{K:surf:r3}. For $j\le y\le x$ use monotonicity of the Riesz sums from $P_y$ to $P_x$ and $V_i$ in the normalization. At $0\le\sigma\le\delta$ the loss in volume units is at most
+\[
+ V(1-(y/x)^{1+\sigma/\nu})\le
+           (1+\epsilon/8)(1-\epsilon/2)V q(x)
+            \le(1-3\epsilon/8)V q(x).
+\]
+Since $A_\sigma\ge A$ by log convexity of gamma, this leaves at least $(5\epsilon/24)A_\sigma M E^{-1/2}$ with $E=P_x$, sufficient for \eqref{K:surf:r4} at $P_y$ since $P_y/P_x\to1$. For $\delta\le\sigma\le1$ use \eqref{K:surf:r6} uniformly. For discrete comparison through order one the gain in \eqref{K:surf:r4} dominates the error $P_y^\sigma$ since $M\to\infty$. Indeed the integral of the decreasing Weyl summand over positive real ranks exceeds its sum over positive integer ranks by at most its value at rank zero. Above order one use Theorem~\ref{ds:main} on $U_i$.
+
+The intervals lie in $[N,bN]$ for large $i$ and have length $\epsilon x q(x)/4\ge\epsilon N q(bN)/4$. The left endpoint map in $x$ has derivative $1+o(1)$ uniformly since $q(x)$ is proportional to $x^{-1/d}$. The union has length at least $(\epsilon/1024-o(1))(b-1)N$ by the measure bound for $B$. The component lengths tend uniformly to infinity since $N q(bN)=L A M b^{-1/d}\to\infty$. Each contributes at least half its length in integers, proving \eqref{K:surf:r2}.
+\end{proof}
+
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
@@ -1616,9 +2406,19 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{Polya} G. P\'olya, \emph{Mathematics and plausible reasoning, Vol. II: Patterns of plausible inference}, Princeton University Press, Princeton, 1954.
 \bibitem{Berezin} F. A. Berezin, \emph{Covariant and contravariant symbols of operators}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{36} (1972), 1134--1167.
 \bibitem{Blanchi} L. Blanchi, \emph{Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers}, \href{https://hexagonmath.org/2612.03994v2}{Hexagon 2612.03994v2} (2026).
-\bibitem{Phase} D. Goel, \emph{Each Lipschitz Drum Obeys P\'olya's (1954) Conjecture at High Enough Frequencies, and One Index Threshold Serves All Convex 3D Bodies}, Zenodo, version 1 (2026), \href{https://doi.org/10.5281/zenodo.25655099}{doi:10.5281/zenodo.25655099}.
-\bibitem{Boundary} D. Goel, \emph{High-frequency Dirichlet P\'olya inequalities for sets of finite perimeter and stacks of convex sections}, companion manuscript (2026).
+\bibitem{Phase} D. Goel, \emph{Every Drum of Finite Perimeter Obeys P\'olya's (1954) Conjecture at High Enough Pitch, and Planar Ones at Every Pitch Once Stretched Enough}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25655098}{doi:10.5281/zenodo.25655098}. The letter A in a number marks Part~A of version~2. Without the letter the same numbers stand in \href{https://doi.org/10.5281/zenodo.25661215}{doi:10.5281/zenodo.25661215}.
 \bibitem{FL} R. L. Frank and S. Larson, \emph{Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains}, \href{https://doi.org/10.1002/cpa.70019}{Comm. Pure Appl. Math. \textbf{79} (2026), 762--822}. Numbering follows \href{https://arxiv.org/abs/2410.04769v2}{arXiv:2410.04769v2}.
 \bibitem{Sums} D. Goel, \emph{P\'olya's (1954) conjecture holds for sums of Dirichlet eigenvalues on every finite-volume open set}, \href{https://hexagonmath.org/2612.08079v1}{Hexagon 2612.08079v1} (2026).
+\bibitem{KFL}
+R. L. Frank and S. Larson, \emph{Riesz means asymptotics for
+Dirichlet and Neumann Laplacians on Lipschitz domains},
+Invent. Math. \textbf{241} (2025), 999--1079.
+\href{https://arxiv.org/abs/2407.11808v3}{arXiv:2407.11808v3}.
+\bibitem{Shapes}
+D. Goel, \emph{Fixed-volume shapes minimizing the sum of the
+first $N$ Dirichlet eigenvalues converge to a ball as $N$ grows},
+\href{https://hexagonmath.org/2612.07153v1}{Hexagon 2612.07153v1}
+(2026).
 \end{thebibliography}
+
 \end{document}
