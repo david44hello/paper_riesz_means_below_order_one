@@ -1,0 +1,1624 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={A Positive Fraction of Every Drum's Modes Obeys P\'olya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Dirichlet Riesz means below order one]{A Positive Fraction of Every Drum's Modes Obeys P\'olya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 35J05, 47A75}
+\keywords{Riesz means, Dirichlet eigenvalues, P\'olya's conjecture, Berezin--Li--Yau inequality, Weyl law, heat content, eigenvalue counting function}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25660978}{December 26, 2026, 16:10 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XFBNG.VBRMG}{mathpreprints.org/XFBNG.VBRMG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+P\'olya conjectured in 1954 that the number of Dirichlet eigenvalues of a domain up to any energy is at most the leading term of Weyl's law.
+Riesz means of order $\sigma$ replace this count by the sum of the powers $(E-\lambda_j)_+^\sigma$ over the eigenvalues $\lambda_j$ through the energy $E$, counting ties at order zero, so the conjecture is the case $\sigma=0$, and the corresponding sharp bound is classical for $\sigma\ge1$.
+For every open set of finite positive volume in every dimension, we prove this bound with strict inequality for every real order $\sigma\ge19/20$ at every positive energy.
+In dimensions at least two we also prove the stronger comparison with the Riesz means of the sequence of Weyl's predictions for the individual eigenvalues, throughout this range.
+In these dimensions each interval of ranks $[N,16N]$, $N\ge2^{24}$, contains at least $N/3200$ ranks satisfying P\'olya's individual eigenvalue bound with a quantitative gain.
+They occur in blocks of at least $N^{1-1/d}/1280$ consecutive ranks, where $d$ is the dimension.
+On an energy interval starting at the Weyl prediction of each of these ranks, the strict discrete comparison holds simultaneously at all real orders $\sigma\ge0$, including the count.
+The conjecture for every individual eigenvalue remains open.
+For $\sigma\ge1$ the deficit in the sharp bound, in units of volume, lies between one and seven times the expected loss of Dirichlet heat content at an exponentially distributed time, whose mean depends only on energy, dimension and order.
+The lower bound grows when a slit of positive capacity and volume zero is removed.
+For every nonnegative order the absolute value of this deficit is at most a universal multiple of the heat loss.
+In the proof a phase estimate for a Fourier commutator controls the excess of the eigenvalue count above the Weyl term by the deficit at order one.
+Truncating the weight of the Riesz integral on a scale depending on the dimension then gives the orders from $19/20$ to one.
+A second phase comparison with free ends bounds the count from below and gives the positive fraction of individual ranks.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XFBNG.VBRMG}{mathpreprints.org/XFBNG.VBRMG} and \href{https://github.com/david44hello/paper_riesz_means_below_order_one/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 16:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25660978}{doi:10.5281/zenodo.25660978} (latest \href{https://doi.org/10.5281/zenodo.25660977}{25660977}) \textperiodcentered{} \href{https://github.com/david44hello/paper_riesz_means_below_order_one/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+
+In 1954 P\'olya \cite{Polya} conjectured that the number of Dirichlet eigenvalues of a bounded open set
+up to any energy is at most the leading term of Weyl's law. Riesz means of order $\sigma$ replace the count by
+the sum of the powers $(E-\lambda_j)_+^\sigma$ over the eigenvalues, so the conjecture is the case $\sigma=0$.
+The sharp bound at one order implies it at every larger order, by integration in the energy. It is
+classical for $\sigma\ge1$ \cite{Berezin}. We prove it for $\sigma\ge19/20$ on every open set of finite
+positive volume in every dimension, and we find many individual eigenvalues that satisfy P\'olya's bound.
+The conjecture itself remains open, and we do not claim that $19/20$ is optimal.
+
+For an open $U\subset\mathbb R^d$ of finite positive volume,
+$d\ge1$, let $\lambda_j$ be the eigenvalues of the Dirichlet
+Laplacian $A=-\Delta_U^D$, with multiplicity, and
+$N_U(E)=\#\{j:\lambda_j\le E\}$. For $E>0$ write
+$d_U(E)=L_{0,d}|U|E^{d/2}-N_U(E)$ with the constant below.
+The form domain $H^1_0(U)$
+embeds compactly in $L^2(U)$ by local compactness and the
+uniform $L^2$ tail bound from Sobolev embedding into some
+$L^p$, $p>2$. For $k>0$ and $\sigma>0$ write
+\[
+ L_{\sigma,d}=\frac{\Gamma(1+\sigma)}
+ {(4\pi)^{d/2}\Gamma(1+\sigma+d/2)},\qquad
+ E_\sigma(U,k)=|U|-\frac{\sum_j(k^2-\lambda_j)_+^\sigma}
+                              {L_{\sigma,d}k^{d+2\sigma}} .
+\]
+The same formula for $L_{\sigma,d}$ at $\sigma=0$ gives the
+volume of the unit ball divided by $(2\pi)^d$. We also write
+$E_0(U,k)=|U|-N_U(k^2)/(L_{0,d}k^d)=d_U(k^2)/(L_{0,d}k^d)$. Thus $E_\sigma$ is the
+deficit in the sharp bound, in units of volume, and we call it the normalized deficit.
+
+For $s>0$ let
+\[
+ D_U(s)=\min_{v\in H^1_0(U)}\int_U\big(|1-v|^2+s|\nabla v|^2\big).
+\]
+This is the expected loss of Dirichlet heat content at an exponential time of mean $s$, see \eqref{ht:loss}.
+For real $t\ge0$ put $P_t=(t/(L_{0,d}|U|))^{2/d}$. We call $P_j$ the Weyl prediction for $\lambda_j$. P\'olya's conjecture
+says that $\lambda_j\ge P_j$ for all $j$. The comparison of $\sum_j(k^2-\lambda_j)_+^\sigma$ with
+$\sum_{j\ge1}(k^2-P_j)_+^\sigma$ is called the discrete comparison.
+
+\begin{theorem}\label{main}
+For every $d\ge1$, every open set $U\subset\mathbb R^d$
+of finite positive volume, every $k>0$ and $\sigma\ge19/20$,
+\[
+             \sum_j(k^2-\lambda_j)_+^\sigma
+                       < L_{\sigma,d}|U|k^{d+2\sigma}.
+\]
+\end{theorem}
+
+The constant on the right is sharp by the leading Weyl law
+even on a cube. The classical Berezin inequality \cite{Berezin} gives the
+upper bound from order one onward. Frank and Larson
+\cite[Theorem~1.1]{FL} proved that for bounded convex sets
+in each fixed dimension the sharp bound holds for some orders below one. They also obtained
+a threshold depending on the set for Lipschitz sets of finite
+measure \cite[Corollary~4.4]{FL}. We obtain an
+interval common to all dimensions without convexity, boundary
+regularity, connectedness or boundedness. We prove two quantitative
+bounds.
+\begin{itemize}
+\item For $\sigma\ge1$, Theorem~\ref{ht:comparison} bounds
+$E_\sigma$ above and below by absolute multiples of the expected
+heat content loss at an exponential time of mean
+$(d+2\sigma)/(12k^2)$. The constants are one and seven.
+The method starts with the Fourier identity and scalar
+multiplier estimate of \cite{Sums}, where the comparison
+involves a whole-space resolvent. Keeping a single function
+in the Dirichlet form domain through two averages gives a
+Dirichlet resolvent, including the effect of null sets removed
+from the interior. Corollary~\ref{ht:trace} compares the heat
+trace deficit with heat content loss.
+\item For $19/20\le\sigma\le1$, Theorem~\ref{ht:below}
+bounds $E_\sigma$ below by $E_1/100$.
+The new ingredient is an estimate on the excess of the count
+above the Weyl volume term. We prove it by estimating a
+commutator on both sides of the transverse unit sphere, using
+part of the longitudinal kinetic energy on the outer side.
+\end{itemize}
+Together these estimates prove Theorem~\ref{main}. We also
+extend the discrete comparison of \cite[Corollary~1.7]{Sums} to
+the same range $\sigma\ge19/20$ in every dimension $d\ge2$
+(Theorem~\ref{ds:main}).
+
+For $d\ge2$ at order zero, \cite[Corollary~1.6]{Sums} gives infinitely
+many individual ranks satisfying P\'olya's bound with a gain
+of surface order. We prove that such ranks occur in long
+consecutive blocks. In each interval
+$[N,16N]$, $N\ge2^{24}$, there are at least
+$N/3200$ such ranks, in blocks of length at
+least $N^{1-1/d}/1280$ (Theorem~\ref{br:main}).
+At each selected rank $j$ the strict discrete comparison at every real order
+$\sigma\ge0$ holds from the Weyl prediction for $j$ through
+that for $j(1+N^{-1/d}/640)$. To measure the set of these
+energies we need a bound on the deficit in the opposite
+direction. Theorem~\ref{lc:main} gives a lower bound for the count in terms
+of the heat loss at mean time $(d+2)/(12k^2)$.
+Corollary~\ref{lc:all} bounds the absolute value of the normalized
+deficit by $616D_U((d+2\sigma)/(12k^2))$ for every $\sigma\ge0$,
+including the closed count at zero. The counting inequality at
+every energy remains open.
+
+\section{A Dirichlet test from projected plane waves}\label{fo:section}
+
+We start from the two integrals in
+\cite[Proposition~2.1 and (2.5)]{Sums}. The decomposition into
+two nonnegative errors appears also in the proof of
+\cite[Proposition~2.1]{FL}. We keep a single function
+in $H^1_0(U)$ while estimating them. This will let us use the
+Dirichlet resolvent on $U$ in the lower bound.
+
+By dilation first take $k=1$. We use zero extensions and the
+unitary Fourier transform with phase $e^{-ip\cdot x}$. Write
+\[
+ a(p)=(1-|p|^2)_+,\qquad b(q)=(|q|^2-1)_+,\qquad
+ L=\int_{\mathbb R^d} a(p)\,dp=(2\pi)^d L_{1,d}.
+\]
+Let $Q$ project orthogonally onto the span of the Dirichlet
+eigenfunctions $u_j$ with $\lambda_j<1$, taken orthonormal.
+For $e_p(x)=e^{ip\cdot x}$ set $q_p=Q(e_p|_U)$ and
+\[
+        u=\frac1L\int_{|p|<1} a(p)e_{-p}q_p\,dp\in H^1_0(U).
+\]
+Indeed $e_p|_U$ varies continuously in $L^2(U)$ by finite volume,
+$Q$ has finite rank with range in $H^1_0(U)$, and modulation
+is strongly continuous there with uniformly bounded norm for
+$|p|\le1$. Conjugation symmetry makes $u$ real.
+
+Put $P(\xi)=\widehat{\mathbf1_U}(\xi)$ and
+$v(p,\xi)=\widehat q_p(p+\xi)$. The identity for the two integrals
+takes the form
+\begin{align}
+ L E_1(U,1)
+ &=\iint_{\mathbb R^d\times\mathbb R^d}
+ \big(a(p)|P(\xi)-v(p,\xi)|^2+b(p+\xi)|v(p,\xi)|^2\big)
+                    \,dp\,d\xi . \label{fo:blocks}
+\end{align}
+In fact the first term integrated in $\xi$ is
+$a(p)(|U|-\|q_p\|^2)$ by orthogonal projection, where
+$\|q_p\|^2=(2\pi)^d\sum_{\lambda_j<1}|\widehat u_j(p)|^2$.
+In the second term set $q=p+\xi$. Orthogonality in the input
+frequency gives
+\[
+    \int_{\mathbb R^d}|\widehat q_p(q)|^2\,dp
+            =(2\pi)^d\sum_{\lambda_j<1}|\widehat u_j(q)|^2 .
+\]
+Since $a-b=1-|\cdot|^2$, Plancherel gives \eqref{fo:blocks}.
+
+For $\delta=|\xi|$ put
+\[
+ T(\xi)=\frac1L\int_{|p|<1}\frac{a(p)^2}{a(p)+b(p+\xi)}\,dp
+      =1-\frac{J(\delta)}{L},\qquad
+ J(\delta)=\int_{|p|<1}\frac{a(p)b(p+\xi)}{a(p)+b(p+\xi)}\,dp .
+\]
+Thus $0<T\le1$. Restrict \eqref{fo:blocks} to $|p|<1$ and expand.
+For the linear and quadratic terms use Fourier transformation of
+the defining average and Cauchy--Schwarz, respectively, to obtain
+\begin{align*}
+  \widehat u(\xi)&=\frac1L\int_{|p|<1}a(p)v(p,\xi)\,dp,\\
+  \frac1L\int_{|p|<1}(a(p)+b(p+\xi))|v(p,\xi)|^2\,dp
+                     &\ge \frac{|\widehat u(\xi)|^2}{T(\xi)} .
+\end{align*}
+Consequently
+\begin{equation}\label{fo:avg}
+ E_1(U,1)\ge\int_{\mathbb R^d}
+   \left(|P(\xi)-\widehat u(\xi)|^2+
+          \big(T(\xi)^{-1}-1\big)|\widehat u(\xi)|^2\right)d\xi .
+\end{equation}
+Minimizing the integrand separately at each frequency recovers
+the scalar bound with multiplier $J/L$ in \cite[(2.9)--(2.10)]{Sums},
+where $J$ is denoted by $W$. We will retain $u$ in \eqref{fo:avg}.
+
+\subsection{A representation by chords}
+
+The bound $T(\xi)^{-1}-1\ge(d+2)|\xi|^2/12$ for $d\ge2$ is
+equivalent to \cite[Lemma~3.1(c)]{Sums}. We give a representation
+that also permits averaging over the energy parameter.
+For $\delta>0$ take a chord of the unit ball parallel to $\xi$
+with half-length $h$. Use $x=\delta/h$ and denote the distance
+from the forward endpoint in units of $h$ by $r$. After division
+by $h^2$ the two weights are
+\[
+            r(2-r),\qquad (x-r)_+(2+x-r)
+                   \qquad(0<r<2).
+\]
+Where the second is positive the sum is $x(2+x-2r)$.
+The integral of $a$ along the chord is $4h^3/3$. Dividing the
+chord contribution to $J$ by this integral and writing
+$u=x^2/4$ for the scalar argument in the chord calculation gives
+\begin{equation}\label{fo:chord}
+ j(u)=\frac34\int_0^{\min(2,x)}
+     \frac{r(x-r)}{x}
+         \left(2-\frac{r(x-r)}{2+x-2r}\right)\,dr .
+\end{equation}
+Set $j(0)=0$. We have $0\le j\le1$, and $j$ is nondecreasing
+because at each fixed point of the chord the second weight is
+nondecreasing in the displacement.
+
+Average with density proportional to $h^3$ times Lebesgue
+measure in the perpendicular variables. For $d>1$ the variable
+$w=h^2$ then has density proportional to
+$w^{3/2}(1-w)^{(d-3)/2}$ by polar coordinates. Thus
+\begin{equation}\label{fo:beta}
+   T(\xi)=1-\mathbb E\, j\!\left(\frac{\delta^2}{4w}\right),
+   \qquad w\sim\operatorname{Beta}\!\left(\tfrac52,\tfrac{d-1}2\right)
+                     \quad(d>1).
+\end{equation}
+In dimension one use $w=1$ in the same formula.
+
+\section{Comparison with Dirichlet heat loss}\label{ht:section}
+
+\subsection{A sharp multiplier estimate for real parameters}
+
+For a real parameter $a\ge1$ put
+\[
+ T_a(\delta)=1-\mathbb E\, j\!\left(\frac{\delta^2}{4w}\right),
+ \qquad w\sim\operatorname{Beta}\!\left(\tfrac52,\tfrac{a-1}2\right)
+\]
+with $w=1$ at $a=1$. By \eqref{fo:beta}, $T_d(|\xi|)=T(\xi)$.
+We use the real parameters when averaging over cutoffs.
+
+\begin{lemma}\label{ht:multiplier}
+For all $\delta\ge0$ and $a\ge1$,
+\[
+          T_a(\delta)^{-1}-1\ge \frac{a+2}{12}\delta^2 .
+\]
+The coefficient is optimal for this scalar inequality.
+\end{lemma}
+
+\begin{proof}
+We first show that
+\begin{equation}\label{ht:chord}
+       j(u)\ge u(1-j(u))+\tfrac23 u^2 j'(u) \qquad (u>0).
+\end{equation}
+For $0<x\le2$ put $r=xt$ in \eqref{fo:chord} and average with the
+substitution $t\mapsto1-t$. This gives, with $u=x^2/4$,
+\[
+ j(u)=u-u^2 K(u),\qquad
+ K(u)=6\int_0^1 \frac{t^2(1-t)^2}{1-u(1-2t)^2}\,dt .
+\]
+Both $K$ and $K'$ are nondecreasing up to $K(1)=1/4$ and
+$K'(1)=1/8$, by differentiation and monotone convergence.
+Using $j'\le1-2uK$ shows that the left side of \eqref{ht:chord}
+minus the right side is at least $u^2(1/3-K+uK/3)\ge0$.
+
+For $x\ge2$ use the coordinate $t=1-r$ from the midpoint of the
+chord. The first weight is $1-t^2$ and the sum is $x^2+2xt$.
+Averaging with $t\mapsto-t$ gives
+\[
+ 1-j(u)=u^{-1}B(1/u),\qquad
+ B(v)=\frac3{16}\int_{-1}^1\frac{(1-t^2)^2}{1-vt^2}\,dt .
+\]
+Here $B$ and $B'$ are nondecreasing up to $B(1)=1/4$ and
+$B'(1)=1/8$. Thus the two formulas for $j$ match in value and
+derivative at one, and for $u\ge1$ we have
+\[
+ u(1-j)\le 1/4,\qquad u^2j'=B(1/u)+u^{-1}B'(1/u)\le3/8 .
+\]
+As $j\ge3/4$ this proves \eqref{ht:chord}.
+
+Set $y=\delta^2/4>0$ and $f(w)=1-j(y/w)$. For $a>1$, integrating
+the derivative of $w^{3/2}(1-w)^{(a-1)/2}f(w)$ gives
+\[
+ (a+2)\mathbb E f=3\mathbb E(f/w)+2\mathbb E((1-w)f').
+\]
+The endpoint values of the product vanish and $f'$ is bounded
+at fixed $y$ by the large-$u$ formula. Since $f'=u j'(u)/w$
+with $u=y/w$, we obtain
+\[
+ \frac{(a+2)y}{3}\mathbb E f
+ =\mathbb E\!\left[u(1-j(u))+\tfrac23(1-w)u^2 j'(u)\right]
+ \le\mathbb E j(u)=1-\mathbb E f
+\]
+by monotonicity and \eqref{ht:chord}. At $a=1$ use
+\eqref{ht:chord} directly with $w=1$. This proves the bound,
+including zero by continuity. Finally $j(u)\le u$ and
+$j(u)/u\to1$ at zero, so
+$(1-T_a(\delta))/y\to\mathbb E(1/w)=(a+2)/3$ by dominated
+convergence. This gives optimality for the multiplier.
+\end{proof}
+
+\subsection{The Dirichlet comparison}
+
+Let $A=-\Delta_U^D$ and let $\mathbf1$ denote the constant function
+on $U$. For $s>0$ the loss
+\begin{equation}\label{ht:loss}
+ \begin{aligned}
+ D_U(s)&=\min_{v\in H^1_0(U)}
+                  \int_U\big(|1-v|^2+s|\nabla v|^2\big)\\
+       &=|U|-\langle\mathbf1,(I+sA)^{-1}\mathbf1\rangle\\
+       &=\int_0^\infty e^{-t}
+         \big(|U|-\langle\mathbf1,e^{-tsA}\mathbf1\rangle\big)\,dt
+ \end{aligned}
+\end{equation}
+is the heat content lost at an exponential time of mean $s$,
+in expectation. The weak equation gives the minimizer
+$v_s=(I+sA)^{-1}\mathbf1$ and the second line. The third follows
+by the spectral theorem. The loss is strictly positive for
+$|U|>0$, since the zero extension of a minimizer with zero
+energy would have zero gradient and be zero in $L^2(\mathbb R^d)$.
+
+\begin{theorem}\label{ht:comparison}
+For every $d\ge1$, $0<|U|<\infty$ with $U$ open, $k>0$ and
+$\sigma\ge1$, put $s_\sigma=(d+2\sigma)/(12k^2)$. Then for all $r>0$,
+\begin{equation}\label{ht:bounds}
+ D_U(s_\sigma)\le E_\sigma(U,k)
+       \le (1+6s_\sigma/r)D_U(r).
+\end{equation}
+In particular $D_U(s_\sigma)\le E_\sigma(U,k)\le7D_U(s_\sigma)$.
+\end{theorem}
+
+\begin{proof}
+At $\sigma=1$, $k=1$, use Lemma~\ref{ht:multiplier} in
+\eqref{fo:avg} and Plancherel. The result is at least the
+energy in \eqref{ht:loss} of the single Dirichlet function $u$
+at $s_1$. This proves the first inequality by dilation.
+Minimizing over the whole space instead would give the
+free resolvent in \cite[(1.3)]{Sums} at order one. For $\sigma>1$ the time
+$(d+2\sigma)/(12k^2)$ is larger than the time $(d+2)/(12k^2)$ there.
+The Dirichlet condition retains the effect of removed sets
+of zero volume but positive $H^1$ capacity. Indeed, let $K$
+be such a compact subset of $U$. The minimizer in \eqref{ht:loss}
+is smooth and strictly positive in the interior by the elliptic
+equation and the maximum principle. If it belonged to
+$H^1_0(U\setminus K)$, subtracting smooth compact approximants
+there and multiplying by a fixed smooth interior cutoff divided
+by the minimizer would give smooth functions equal to one near
+$K$ tending to zero in $H^1$, contrary to positive capacity.
+Thus the minimum strictly increases on removing $K$, by
+attainment and uniqueness. A relatively closed slit of positive
+capacity contains such a compact subset by exhaustion.
+
+For $\sigma>1$ the beta integral applied to each eigenvalue yields
+\begin{equation}\label{ht:iteration}
+ E_\sigma(U,k)=\mathbb E\,E_1(U,k\sqrt X),\qquad
+ X\sim\operatorname{Beta}(d/2+2,\sigma-1).
+\end{equation}
+We average before minimizing. Write $u_X$ for the test in
+Section~\ref{fo:section} at cutoff $k\sqrt X$, using the projection
+below $k^2 X$ and probability weight proportional to
+$(k^2 X-|p|^2)_+\,dp$. This is a measurable $H^1_0(U)$-valued
+function of $X$, since the projection is constant between
+successive eigenvalue thresholds and the integral there depends
+continuously on the cutoff. Its $L^2$ norm is at most $|U|^{1/2}$
+and its gradient norm is at most $2k|U|^{1/2}$, by the spectral
+bound on the projection range and the derivative of the
+modulating exponential. Thus $u_*=\mathbb E u_X\in H^1_0(U)$.
+
+At this cutoff the integrand in \eqref{fo:avg} equals
+\[
+ |P|^2-2\operatorname{Re}(\overline P\,\widehat u_X)
+                  +|\widehat u_X|^2/T_X,\qquad
+ T_X=T_d(|\xi|/(k\sqrt X)).
+\]
+The expectation of the last term is at least
+$|\widehat u_*|^2/\mathbb E T_X$ by Cauchy--Schwarz.
+The Fourier transforms here commute with averaging in $L^2$,
+and the nonnegative quadratic term is integrable by the
+displayed bounds and \eqref{fo:avg}. With $w$ from
+\eqref{fo:beta} independent of $X$, the product $Xw$ has law
+$\operatorname{Beta}(5/2,(d-1)/2+\sigma-1)$, also when $d=1$.
+Indeed the integer moments multiply, and polynomials are
+dense in the continuous functions on $[0,1]$. Therefore
+\[
+  \mathbb E T_X=T_{d+2\sigma-2}(|\xi|/k),\qquad
+          (\mathbb E T_X)^{-1}-1\ge s_\sigma|\xi|^2
+\]
+by Lemma~\ref{ht:multiplier}. Using Plancherel again gives the
+energy of $u_*$ at $s_\sigma$ as a lower bound.
+
+For the reverse comparison take $v=v_r$, which lies between
+zero and one by truncation in \eqref{ht:loss}. Put
+$z=r/(6s_1)$ and $w=\min(1,\sqrt{1+z}\,v)\in H^1_0(U)$.
+Then
+\[
+ 1-w^2\le(1+1/z)(1-v)^2,\qquad
+ 6s_1|\nabla w|^2\le(1+1/z)r|\nabla v|^2 .
+\]
+In the unclipped range the difference of the right and left
+sides in the first inequality is $(1-(1+z)v)^2/z$.
+The second follows from the Sobolev chain rule.
+Integrate the Rayleigh forms of $w e_p$ over $|p|<k$
+with measure $dp/(2\pi)^d$. The resulting trial operator is
+a positive contraction by Plancherel and $0\le w\le1$.
+Expansion in Dirichlet eigenfunctions and omission of
+negative summands give
+\[
+ \operatorname{Tr}(k^2-A)_+\ge L_{1,d} k^{d+2}\int_U w^2
+                        -L_{0,d} k^d\int_U |\nabla w|^2 .
+\]
+As $L_{0,d}/(k^2 L_{1,d})=6s_1$, this proves the upper bound
+for $\sigma=1$. Average at fixed $r$ in \eqref{ht:iteration},
+using $\mathbb E(1/X)=(d+2\sigma)/(d+2)$, to conclude.
+\end{proof}
+
+\begin{corollary}\label{ht:trace}
+For every $d\ge1$, every open $U\subset\mathbb R^d$ of finite positive volume and every $t>0$,
+\[
+ D_U(t/6)\le |U|-(4\pi t)^{d/2}\operatorname{Tr}e^{-tA}
+                                      \le7D_U(t/6).
+\]
+\end{corollary}
+\begin{proof}
+Take $k^2=\sigma/t$ and let $\sigma\to\infty$.
+Then $s_\sigma\to t/6$ and $D_U$ is continuous there by
+\eqref{ht:loss}. Stirling's formula gives
+$(L_{\sigma,d} k^d)^{-1}\to(4\pi t)^{d/2}$.
+The summands $(1-t\lambda_j/\sigma)_+^\sigma$ increase to
+$e^{-t\lambda_j}$, so the claim follows by monotone convergence.
+\end{proof}
+
+\section{An upper bound for the count by translation differences}
+\label{geo:section}
+
+For a finite-measure set $U$ write $g_U(q)=|U\triangle(U+q)|$.
+We use the phase comparison of \cite[Proposition~2.3]{Phase},
+based on Blanchi's method \cite[Lemma~4 and Proposition~5]{Blanchi}.
+The idea of using
+longitudinal energy to handle the singularity on the exterior
+side of the transverse frequency sphere comes from
+\cite[Lemma~3.1]{Boundary}. Its Lemmas 3.2 and 3.3 use a
+commutator for the trace and a singular value estimate on
+weighted inputs. Here we apply the joint restriction to the
+commutator of the free multiplier with a section indicator.
+This permits a direct estimate on arbitrary measurable sections
+without approximation by more regular sets.
+
+\begin{lemma}\label{geo:count}
+Let $U\subset\mathbb R^d$ be open of finite volume,
+$d\ge2$, and let $e$ be any unit vector. There is a dimensional
+constant $c(d)$ such that for all $E>0$,
+\begin{equation}\label{geo:shift}
+ d_U(E):=L_{0,d}|U|E^{d/2}-N_U(E)
+ \ge -c(d) E^{d/2}\sup_{q\perp e,\ |q|\le E^{-1/2}}g_U(q).
+\end{equation}
+Here $g_U(q)=|U\triangle(U+q)|$, and $N_U(E)$ counts the eigenvalues $\lambda_j\le E$.
+\end{lemma}
+
+\subsection{Three Fourier estimates}
+
+Work at energy one. Use the coordinate $t$ along $e$ and
+$n=d-1$ transverse variables. Write $F$ for the transverse
+Fourier multiplier with symbol $f(p)=\sqrt{(1-|p|^2)_+}$,
+$P$ for the frequency projection to $|p|<1$, $M=I-P$.
+For a transverse set $S$ of finite measure let $\chi=\mathbf1_S$,
+$C=[F,\chi]$, $J$ restriction to $S$, $T=JFJ^*$ and set
+\[
+       B(S)=\int_{\mathbb R^n}\min(1,|z|^{3/2})|\widehat\chi(z)|^2\,dz .
+\]
+Fourier transforms are unitary. With $\delta(p)=|1-|p|^2|$,
+we claim
+\begin{equation}\label{geo:three}
+ \|C\delta(D)^{-1/4}\|_{\rm HS}^2+
+                \operatorname{Tr}(JMJ^*T)\le C_n B(S) .
+\end{equation}
+The first operator is initially defined on frequencies bounded
+away from the sphere. Its squared kernel integral in frequency
+is the integral of $(2\pi)^{-n}|\widehat\chi(z)|^2$ times
+\[
+           I(z)=\int_{\mathbb R^n}
+                \frac{|f(p+z)-f(p)|^2}{\sqrt{\delta(p)}}\,dp .
+\]
+For $a=|z|<1/8$, in the shell $\big||p|-1\big|\le 2a$
+the numerator is $O(a)$ and the integral of the weight there is
+$O_n(\sqrt a)$. Farther inside, the squared difference is at most
+$C a^2/(1-|p|)$ by differentiation. Integration against the
+weight costs $O_n(a^{3/2})$. Farther outside both terms vanish.
+For larger $a$ the integral is uniformly bounded since the
+integrand is supported on two unit balls and the weight is
+bounded off a fixed neighborhood of its integrable singularity.
+For the trace use
+$\operatorname{Tr}(JMJ^*T)=\|M\chi F^{1/2}\|_{\rm HS}^2$.
+The factor in place of $I(z)$ is
+$\int_{|p+z|>1} f(p)\,dp$. For small $a$ it is supported in
+the inner shell of thickness $a$ where $f\le C\sqrt a$.
+This proves \eqref{geo:three}.
+
+For an explicit bound let $I_-(z)$ and $I_+(z)$ be the parts
+of $I(z)$ over $|p|<1$ and $|p|>1$ respectively. Put
+\[
+ I_0(z)=\int_{|p+z|>1}f(p)\,dp,\qquad
+ W_n(z)=3I_-(z)+\tfrac{9\pi}{8} I_+(z),\qquad
+ J_n=\int_{\mathbb R^n} f(p)\,dp=(2\pi)^n\pi L_{0,d}.
+\]
+The functions $I_\pm$ are continuous by dominated convergence
+on bounded sets of displacements. The preceding estimates give
+$0\le W_n(z)\le C_n\min(1,|z|^{3/2})$.
+
+For the actual sections $S=U_t$, Fubini gives
+\begin{equation}\label{geo:average}
+           \int B(U_t)\,dt\le C_n
+                   \sup_{q\perp e,\ |q|\le1}g_U(q).
+\end{equation}
+Indeed averaging $|e^{ip\cdot q}-1|^2$ over the transverse ball
+$|q|\le R$ gives a dimensional positive lower bound on
+$|p|\ge1/R$, by scaling, continuity and decay of the Fourier
+transform of the ball. Plancherel for indicator differences
+therefore bounds the integrated tail of $|\widehat{\mathbf1_{U_t}}|^2$
+above $1/R$ by $C_n\lceil R\rceil$ times the right-hand supremum,
+using subadditivity of the $L^1$ differences under subdivision.
+Use $R=1$ and then $R=2^{j+1}$ on the shells
+$2^{-j-1}\le |p|<2^{-j}$, $j\ge0$. The sum converges because
+the weight is at most $2^{-3j/2}$ there.
+
+\subsection{The joint estimate and the speed}
+
+Assume first $U$ bounded. Use real smooth compact trials on $U$
+spanning a finite-dimensional space $\mathcal V$ strictly negative
+for $\int(|\nabla u|^2-|u|^2)$. Subdivide a bounded interval
+containing their supports in its interior into intervals $I$
+shorter than half the common distance to $U^c$. On each take
+$S=U_{t_I}$ at a representative height. Then the transverse
+projection of the supports over the closed interval has positive
+margin in $S$. Operators involving $S$ below are fixed on each $I$.
+All inputs are extended by zero before applying free multipliers.
+
+For $\gamma=2/3$ impose at most $C_n\sum_I |I|B(S)$ real linear
+conditions on the full trials so that
+\begin{equation}\label{geo:joint}
+      \tfrac32\sum_I\int_I\|CMu\|^2\,dt
+        \le\gamma\big(\|M\partial_tu\|^2+
+                       \|\delta(D)^{1/2}Mu\|^2\big).
+\end{equation}
+In fact use the full Fourier input
+$(\omega^2+\delta(p))^{1/2}\mathbf1_{\{|p|>1\}}\widehat u(\omega,p)$.
+The map to $CMu$ on $I$, in transverse Fourier coordinates,
+has kernel
+\[
+   \frac{\mathbf1_I(t)e^{it\omega}}{\sqrt{2\pi}}\,
+   \frac{C(q,p)\mathbf1_{\{|p|>1\}}}{\sqrt{\omega^2+\delta(p)}} .
+\]
+Here $C(q,p)$ denotes the Fourier kernel of $C$ for the chosen
+section. Integrating first in $\omega$ gives squared
+Hilbert--Schmidt norm
+\[
+ \frac{|I|}{2\pi}
+  \int_{|p|>1}\int_{\mathbb R^n}
+   |C(q,p)|^2\,\frac{\pi}{\sqrt{\delta(p)}}\,dq\,dp
+ \le C_n|I| B(S),
+\]
+where the joint map takes values in the orthogonal sum of
+the outputs over $I$. Thus remove
+the right singular vectors of the joint map above
+$\sqrt{2\gamma/3}=2/3$. The singular spaces are invariant
+under the conjugations corresponding to real functions since
+the multipliers are real and even and $\chi$ is real. Thus a
+basis fixed by conjugation imposes just the complex dimension
+in real conditions. The squared norm above is
+\[
+   \frac{|I|}{2(2\pi)^n}\int_{\mathbb R^n}
+                  I_+(z)|\widehat\chi(z)|^2\,dz.
+\]
+Hence $\pi$ times the number of conditions imposed is at most
+the sum of these integrals with prefactor $9\pi|I|/(8(2\pi)^n)$.
+The identity of the map on these inputs follows first after
+truncating frequencies away from the sphere and infinity and
+then by $L^2$ convergence. In particular no integrability at
+infinity is assumed of the reciprocal weight alone.
+
+Write $u^0=J^*u$ for a transverse vector extended by zero.
+On $H^1_0(S)$ put
+\[
+ K=I-\gamma JMJ^*,\qquad
+ L'[u]=\|u\|^2-\|\nabla u\|^2+
+       \gamma\|\delta(D)^{1/2} M u^0\|^2-\tfrac32\|CMu^0\|^2 .
+\]
+The integrated form $K[\partial_tu]-L'[u]$ is no larger
+than the original form on the retained trials by
+\eqref{geo:joint}. Since $Cu^0=(1-\chi)Fu^0$, Plancherel gives
+\begin{align*}
+ (L'-T^2)[u]&=\|Cu^0\|^2-(1-\gamma)\|\delta(D)^{1/2}M u^0\|^2
+                                      -\tfrac32\|CMu^0\|^2\\
+   &\le\|MCPu^0\|^2+3\|PCPu^0\|^2 .
+\end{align*}
+Indeed $MCM=0$ and the $P$ output is estimated by
+$\|v+w\|^2\le3\|v\|^2+\tfrac32\|w\|^2$.
+Since $T[u]=\|\delta(D)^{1/4}Pu^0\|^2$, apply the singular
+value bound to the column with entries $MCP$ and $\sqrt3 PCP$,
+weighted on the input by $\delta(D)^{-1/4}$. The map
+$u\mapsto\delta(D)^{1/4}Pu^0$ is injective on any strictly
+positive subspace for $L'-T^2-sT$ when $s\ge0$. Its image
+has dimension at most the number of singular values of the
+column above $\sqrt{s}$. Integrating gives
+\begin{equation}\label{geo:index}
+ \int_0^\infty n_+(L'-T^2-sT)\,ds
+ \le (2\pi)^{-n}\int_{\mathbb R^n}
+             (3I_-(z)-2I_0(z))|\widehat\chi(z)|^2\,dz ,
+\end{equation}
+where $n_+$ denotes the strict positive index on the form
+domain. In fact $MCP=-M\chi F$ contributes $I_0$, and
+the second entry contributes $3(I_--I_0)$ to the squared
+Hilbert--Schmidt norm.
+
+In the argument of \cite[Proposition~2.3]{Phase}, $\pi$ times the dimension of the retained trial space is
+bounded by the sum of the interval lengths times their phase speeds, plus the junction costs at the cuts.
+For completeness we show that with the kinetic form $K$ the phase speed on each interval is
+bounded above by
+\[
+       \operatorname{Tr}T+2\operatorname{Tr}(JMJ^*T)
+                          +\int_0^\infty n_+(L'-T^2-sT)\,ds .
+\]
+We detail the adaptation of \cite[Lemma~3.1]{Boundary} because
+we use the entire exterior and a larger $\gamma$. Here
+$K\ge I/3$ and the unbounded multiplier in $L'$ gives a continuous
+form on $H^1_0(S)$. Thus, after the joint restriction, piecewise
+linear interpolation of a basis on sufficiently fine meshes
+preserves strict negativity and the original cut traces.
+
+On each interval enlarge the span of the nodal slices as in
+\cite[Proposition~2.3]{Phase} to a space $X\subset H^1_0(S)$.
+Include $L^2$ approximants to the first $l$ eigenvectors of $T$
+in decreasing order of positive eigenvalues, or all if fewer.
+For the projection $Q_X$ onto $X$, choose them so that
+$\|(I-Q_X)T\|$ is at most the first omitted eigenvalue (zero
+if exhausted) plus $l^{-2}$. Let $\rho$ be the maximum of these
+bounds over the finite list of intervals. With subscripts for
+compressions we have
+\[
+ D_X=T_X+\rho I,\qquad D_X^2\ge(T^2)_X,\qquad
+                          \rho\dim X\longrightarrow0 .
+\]
+Indeed the loss in squaring has norm at most $\rho^2$,
+$\dim X\le l+O(1)$ and $l\rho\to0$ by summability.
+
+Changing positions by $K_X^{1/2}$ gives the Euclidean kinetic
+form and conjugates both $D_X$ and $L'_X$ by $K_X^{-1/2}$ on
+both sides. By congruence the index in the finite phase formula
+is that of
+\[
+ L'_X-D_X K_X^{-1}D_X-sD_X\le (L'-T^2-sT)_X .
+\]
+The scalar inequality $(1-2t/3)^{-1}\le1+2t$ for $0\le t\le1$
+gives $I\le K_X^{-1}\le I+2(JMJ^*)_X$. Hence the metric trace
+is at most
+\[
+   \operatorname{Tr}T+2\operatorname{Tr}((JMJ^*)_XT_X)
+                                      +3\rho\dim X.
+\]
+Here $\operatorname{Tr}((JMJ^*)_X T_X)\to\operatorname{Tr}(JMJ^*T)$
+since $Q_XTQ_X\to T$ in trace
+norm by approximation on each fixed spectral list and summability
+of the tail. For the inclusion $i$ of the physical trace space
+at a cut, pullback of the conjugated metric by $K_X^{1/2}i$
+gives $i^*D_Xi$. The same pullback acts on the stationary endpoint
+form, preserving the generalized eigenvalues. The two metrics
+on the trace space are therefore the compression of the same
+$F$ plus the same regularization. This gives zero junction cost.
+Passing to the limit proves the speed bound.
+
+The kinetic trace adds $2I_0$ to the weight in
+\eqref{geo:index}, exactly cancelling its last term.
+Including the dimension loss, and using
+$\operatorname{Tr}T=\pi L_{0,d}|S|$ by the plane-wave formula,
+we obtain
+\[
+ \pi\dim\mathcal V\le
+ \sum_I |I|\left(\pi L_{0,d}|S|+(2\pi)^{-n}
+       \int_{\mathbb R^n}W_n(z)|\widehat\chi(z)|^2\,dz\right).
+\]
+Select the representatives before imposing the joint conditions,
+with the measurable expression in parentheses at most its interval
+average. Integrate over the entire line and use Plancherel in
+the axial variable. With $\xi_\perp$ the transverse projection,
+density of compact trials and dilation by $\sqrt E$ give
+\begin{equation}\label{geo:weighted}
+ -d_U(E)\le L_{0,d} E^{d/2}\int_{\mathbb R^d}
+  \frac{W_n(\xi_\perp/\sqrt E)}{J_n}
+                      |\widehat{\mathbf1_U}(\xi)|^2\,d\xi ,
+\end{equation}
+initially for the strict count. At energy one,
+$W_n(z)\le C_n\min(1,|z|^{3/2})$ and \eqref{geo:average}
+give \eqref{geo:shift}, which scales as stated.
+For unbounded $U$ exhaust by intersection with growing balls.
+Compact trials eventually fit, indicators converge in $L^2$
+and translation differences converge uniformly since their
+changes are at most twice the discarded volume.
+Passing down in energy to obtain the closed count uses bounded
+continuity of $W_n$ in \eqref{geo:weighted} and continuity of
+translations in $L^1$ in \eqref{geo:shift}.
+
+\section{A dimension-independent estimate for the count}\label{un:section}
+\begin{lemma}\label{un:count}
+Let $d\ge2$ and let $U\subset\mathbb R^d$ be open of finite positive volume. For $0<E\le1$ we have
+\begin{equation}\label{un:error}
+      d_U(E)\ge-C_d\,L_{0,d}E^{(d-1)/2}E_1(U,1),\qquad
+                  C_d=12+32\sqrt{\frac{2d}{d+2}}<58 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the notation of Section~\ref{geo:section}, with $n=d-1$.
+
+\emph{One-dimensional integral bounds.}
+Along a frequency chord parallel to $z$ of half-length $h$,
+the integrals $I_-,I_+,I_0$ and $J_n$ have the common factor $h^2$
+times their one-dimensional integrals at displacement $x=|z|/h$.
+Indeed $f$ and $\sqrt{\delta}$ scale by $h$ and so does the
+length element. For the outer integral include the rest of
+the line beyond the chord. Lines missing the ball contribute
+zero. We prove in one dimension that
+\begin{equation}\label{un:oned}
+       3I_-(x)+\tfrac{9\pi}{8} I_+(x)
+                   \le 6\pi\frac{x^{3/2}}{1+x^{3/2}}\qquad(x\ge0).
+\end{equation}
+For $0<x<2$, expansion of the square gives
+\[
+     I_-(x)=I_0(x)+2x\sqrt{2x-x^2}-x^2\arccos(x-1).
+\]
+In fact the common part of the two intervals is $(-1,1-x)$,
+where $f(p+x)^2=f(p)^2-2xp-x^2$. The derivative of $I_-$ is
+$4\sqrt{2x-x^2}-2x\arccos(x-1)\ge0$, by
+$2\tan(\theta/2)\ge\theta$ for $\theta=\arccos(x-1)$.
+Thus $I_-\le\pi/2$, its value for $x\ge2$.
+Putting $p=-1-t$ in the outer integral gives, for $0<x\le2$,
+\[
+ I_+(x)=\int_0^x\frac{(x-t)(2-x+t)}{\sqrt{2t+t^2}}\,dt
+     \le\frac{4\sqrt2}{3}x^{3/2}(1-2x/5)
+\]
+by replacing the denominator by $\sqrt{2t}$. For $x\ge2$ the
+integral decreases since at each $p+x\in(-1,1)$ its denominator
+increases.
+
+For $0<x\le1$ use $I_0(x)\le (2\sqrt2/3)x^{3/2}$ by integrating
+$\sqrt{2t}$ at depth $t$ from the right endpoint. Use also
+$\sqrt{2-x}\le\sqrt2-x/(2\sqrt2)$ and
+$\sqrt x\arccos(x-1)\ge\pi x/2$. The left side of
+\eqref{un:oned} divided by $x^{3/2}$ is at most
+\[
+ 8\sqrt2+3\pi\sqrt2/2
+       -(3/\sqrt2+3\pi/2+3\pi\sqrt2/5)x\le 18-9.4x.
+\]
+Multiply by $1+x^{3/2}\le1+(x+x^2)/2$ to obtain at most
+$18+4.3x^2-4.7x^3<6\pi$, by maximizing the cubic.
+For $1\le x\le1.1$ the upper bound on $I_+$ is at most $1.3$,
+so the left side of \eqref{un:oned} is below $3\pi$.
+For $x\ge1.1$ use $I_+\le1.4$ from the maximum at $3/2$ of the
+bound on $(0,2]$. The left side is now at most $3.075\pi$ and
+the right side exceeds $3.1\pi$. This proves \eqref{un:oned}.
+
+\emph{Averaging the scales.}
+The chord integral $J_1$ is $\pi/2$. Averaging with weight
+proportional to $h^2$ gives $h^2$ the beta law with parameters
+$2,(n-1)/2$ when $n>1$ and $h=1$ for $n=1$. Thus
+$\mathbb E h^{-2}=(n+1)/2=d/2$. Put
+$g(t)=t^{3/4}/(1+t^{3/4})$ for $t\ge0$. By concavity of $g$,
+$W_n(z)$ is at most $12J_n g(d|z|^2/2)$.
+
+We use the probability measure
+\[
+     d\rho(r)=\frac{\sin(\pi\alpha)}{\pi}
+          \frac{r^{\alpha-1}\,dr}
+               {1+2r^\alpha\cos(\pi\alpha)+r^{2\alpha}},
+        \qquad r>0,\quad\alpha=3/4 .
+\]
+It satisfies
+\begin{equation}\label{un:mix}
+       g(t)=\int_0^\infty\frac{t}{t+r}\,d\rho(r),\qquad
+       \int_0^\infty r^{-1/2}\,d\rho(r)=\frac8{3\sqrt3}.
+\end{equation}
+For the first identity apply Cauchy's formula to
+$z^{\alpha-1}/(1+z^\alpha)$ on the plane cut along the negative
+real axis, with principal powers. The small and large circle
+contributions tend to zero by the bounds $O(|z|^{\alpha-1})$
+and $O(|z|^{-1})$, respectively. The negative imaginary part
+on the upper lip at $-r$, divided by $\pi$, is the displayed
+density, giving the formula after multiplication by $t>0$.
+Letting $t$ increase to infinity proves normalization.
+Integrating the first identity against $t^{-3/2}\,dt/\pi$
+and using the beta integral gives the second, since
+$1/(\alpha\sin(\pi/(2\alpha)))=8/(3\sqrt3)$.
+
+Therefore \eqref{geo:weighted} implies
+\[
+   -d_U(E)\le12 L_{0,d} E^{d/2}\int_{\mathbb R^d}
+          g\!\left(\frac{d|\xi_\perp|^2}{2E}\right)
+                     |\widehat{\mathbf1_U}(\xi)|^2\,d\xi ,
+\]
+where $\xi_\perp$ is the transverse projection.
+
+Put $s=(d+2)/12$ and define
+\[
+  B(t)=\int_{\mathbb R^d}\frac{st^2|\xi_\perp|^2}{1+st^2|\xi_\perp|^2}
+                            |\widehat{\mathbf1_U}(\xi)|^2\,d\xi .
+\]
+Then $B(1)\le E_1(U,1)$ by scalar minimization in \eqref{fo:avg}
+and Lemma~\ref{ht:multiplier}. Also $B(t)\le\lceil t\rceil B(1)$
+for $t>0$. Indeed $2B(t)=\mathbb E\,g_U(tZ)$ for a transverse
+Gaussian $Z$ of covariance $2sX I$ conditional on a unit-mean
+exponential variable $X$, by Plancherel. Subdivide an integer
+multiple of the shift and telescope the $L^1$ differences, then
+use monotonicity of $B$.
+
+By \eqref{un:mix} the integral in the count bound equals
+\[
+ \int_0^\infty B\!\left(\sqrt{\frac{6d}{(d+2)Er}}\right)d\rho(r)
+ \le \left(1+\sqrt{\frac{6d}{(d+2)E}}\,\frac8{3\sqrt3}\right) E_1(U,1).
+\]
+This proves \eqref{un:error} for $E\le1$.
+\end{proof}
+\section{An interval below order one}\label{ht:subunit}
+
+\begin{theorem}\label{ht:below}
+For $\sigma_*=19/20$ and $c=1/100$, for every dimension $d\ge1$,
+every open $U\subset\mathbb R^d$ of finite positive volume,
+every $k>0$ and $\sigma_*\le\sigma\le1$,
+\begin{equation}\label{ht:subbound}
+ E_\sigma(U,k)\ge c E_1(U,k)
+             \ge c D_U\!\left(\frac{d+2}{12k^2}\right)>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take $k=1$ by dilation, $\nu=d/2$, $e_1=E_1(U,1)$ and
+$h=(\nu+1)^{-1}=L_{1,d}/L_{0,d}$. For $0<E\le1$ we have
+\[
+ H(E)=\int_0^E d_U(t)\,dt
+       = L_{1,d}E^{\nu+1}E_1(U,\sqrt E)
+       \le 7L_{1,d}E^\nu e_1 .
+\]
+Indeed use Theorem~\ref{ht:comparison} at fixed $r=(d+2)/12$.
+For $0<\sigma<1$ and $w(E)=\sigma(1-E)^{\sigma-1}$ we have
+\[
+ L_{\sigma,d}E_\sigma(U,1)=\int_0^1 w(E)d_U(E)\,dE,\qquad
+ L_{\sigma,d}/L_{0,d}\le h^\sigma ,
+\]
+by the beta integral and Jensen on the unit ball, respectively.
+When $d=1$ interval counting gives $d_U\ge0$, so $w\ge\sigma$
+yields the sufficient lower bound $\sigma h^{1-\sigma} e_1$ on
+$E_\sigma(U,1)$.
+
+For $\nu\ge1$ put $a=1/10$ and $b=w(1-ah)$. Integrating by parts,
+\begin{align*}
+ \int_0^1\min(w,b)d_U(E)\,dE
+ &= bH(1)-\int_0^{1-ah}w'(E)H(E)\,dE\\
+ &\ge bL_{1,d} e_1\big(1-7(1-\sigma)I\big),\qquad
+ I=\int_0^{1-ah}\frac{E^\nu}{1-E}\,dE .
+\end{align*}
+For $J(\nu)=\int_0^1(1-E^\nu)/(1-E)\,dE$ we have $J(1)=1$ and
+\[
+ J'(\nu)\ge\frac1{\nu+1}+\frac1{2(\nu+1)(\nu+2)}
+          \ge\frac1{\nu+1}+\frac1{3(\nu+1)^2}
+\]
+by $-\log E\ge1-E+(1-E)^2/2$. The integrand defining $J$
+is at most $\nu$ by convexity. Thus
+\[
+ I\le \log(1/(ah))-J(\nu)+a(1-h)
+    \le \log20-1-\tfrac13(\tfrac12-h)+a(1-h)
+    <1.934+0.234h.
+\]
+The remaining weight $(w-b)_+$ has integral $(1-\sigma)(ah)^\sigma$.
+Using Lemma~\ref{un:count} on it gives
+\[
+ L_{\sigma,d} E_\sigma(U,1)
+ \ge b L_{1,d} e_1
+ \left[1-(1-\sigma)\left(7I+\frac{aC_d}{\sigma}\right)\right].
+\]
+Since $C_d=12+32\sqrt{2}\sqrt{1-h}\le57.3-22h$, for
+$19/20\le\sigma<1$ we have
+\[
+    7I+\frac{aC_d}{\sigma}
+       \le 7(1.934+0.234h)+\frac{2}{19}(57.3-22h)<19.57 .
+\]
+The bracket is greater than $0.02$, and
+$b L_{1,d}/L_{\sigma,d}\ge\sigma a^{\sigma-1}\ge19/20$.
+This proves the result including $\sigma=1$ by
+Theorem~\ref{ht:comparison}.
+\end{proof}
+
+\section{Comparison with the discrete Weyl sequence}\label{ds:section}
+
+Recall that for real $t\ge0$
+\[
+        P_t=\left(\frac{t}{L_{0,d}|U|}\right)^{2/d}.
+\]
+The sum of $(k^2-P_j)_+^\sigma$ over positive integers $j$ is at
+most its integral over $t\ge0$, which is the semiclassical term.
+The discrete estimate for $\sigma\ge1$ follows from the sum
+inequalities of \cite[Theorem~1.4 and Corollary~1.7]{Sums}.
+Here we extend the discrete comparison to an interval of
+orders below one.
+
+\begin{theorem}\label{ds:main}
+For $d\ge2$,
+every open $U\subset\mathbb R^d$ of finite positive volume,
+every $k>0$ and every $\sigma\ge19/20$,
+\begin{equation}\label{ds:ineq}
+       \sum_{j\ge1}(k^2-\lambda_j(U))_+^\sigma
+                  \le\sum_{j\ge1}(k^2-P_j)_+^\sigma .
+\end{equation}
+The inequality is strict whenever $k^2>P_1$.
+\end{theorem}
+
+\begin{proof}
+Write $\nu=d/2$ and
+$B_R$ for the centered ball with $|B_R|=|U|$.
+
+\emph{A volume bound.}
+For every $s>0$,
+\begin{equation}\label{ds:volume}
+       \frac{D_U(s)}{|U|}\ge\frac{D_{B_R}(s)}{|B_R|}
+           >\frac{d}{\nu+\sqrt{\nu^2+R^2/s}} .
+\end{equation}
+For the first inequality rearrange a nonnegative test for
+\eqref{ht:loss} by Schwarz symmetrization after zero extension.
+Its first two moments are preserved and the gradient norm
+does not increase by the P\'olya--Szeg\H o inequality. The
+rearranged function is supported in the closed ball, hence
+belongs to $H^1_0(B_R)$ by inward dilation and smoothing.
+For the strict bound take $w=1-v_s$ on the ball, of trace
+one, and choose $\beta>0$ with
+$R^2\beta^2+d\sqrt s\,\beta=1$. Expanding the square and
+integrating the cross term gives
+\[
+ \int_{B_R}(w^2+s|\nabla w|^2)
+  = d\sqrt s\,\beta |B_R|
+     +\int_{B_R}\left(|\sqrt s\,\nabla w-\beta xw|^2
+                      +\beta^2(R^2-|x|^2)w^2\right).
+\]
+The last integral is positive since $w$ has trace one.
+Solving for $\beta$ proves \eqref{ds:volume}.
+
+\emph{Normalization and two errors.}
+Take $k=1$ by dilation, $19/20\le\sigma\le1$, and write
+\[
+ \delta=1-\sigma,\quad h=(\nu+1)^{-1},\quad M=L_{0,d}|U|,
+ \qquad X=hM,\qquad A=L_{1,d} E_1(U,1).
+\]
+Here $A$ denotes a number. Put $x_j=(1-P_j)_+$,
+$y_j=(1-\lambda_j(U))_+$, $n=\#\{j:y_j>0\}$ and
+$G_\sigma=\sum_j(x_j^\sigma-y_j^\sigma)$.
+If $n=0$ then $G_\sigma\ge0$ with strict inequality for
+$1>P_1$. For $1\le n\le d$ we have
+termwise comparison by \cite[Lemma~5.4]{Sums}, strict for the
+first term since the Faber--Krahn bound there gives
+$\lambda_1(U)\ge\nu^{1/\nu}P_1$ for $d\ge3$ and
+$R^2\lambda_1(U)>4\sqrt2$ for $d=2$. Thus assume $n>d$.
+
+We use the bound
+\[
+ N_U(E)\le \tfrac{25}{19}M E^\nu\qquad(E>0).
+\]
+Indeed the rank estimate in \cite[Theorem~1]{Blanchi}
+is $\lambda_j\ge R_d^{2/d}P_j$, so the count has factor
+$1/R_d$. The gamma log-convexity estimate following that theorem yields
+$R_d\ge\sqrt{\pi/2}\,(d/(d+1))^{d/2}
+>\sqrt{\pi/(2e)}>19/25$.
+By the trapezoid bound for the convex function $(1-P_t)_+$,
+the integral over $t\ge0$ minus the sum over positive integers
+is at most $1/2$. For the power $\sigma$, write
+$x^\sigma=\sigma x+(x^\sigma-\sigma x)$ on $[0,1]$.
+The term in parentheses increases from zero to $\delta$,
+so its integral minus sum costs at most $\delta$. Consequently
+\begin{equation}\label{ds:integral}
+       G_\sigma\ge L_{\sigma,d}E_\sigma(U,1)-(1+\delta)/2 .
+\end{equation}
+
+We also use
+\begin{equation}\label{ds:power}
+       G_\sigma\ge G_1-0.02 n,\qquad
+       h^\delta G_\sigma\ge G_1-0.063 X .
+\end{equation}
+Indeed for $0\le z\le1$ one has
+$0\le z^\sigma-z\le\delta z^\sigma|\log z|\le\delta/(e\sigma)$,
+with the limiting value at zero. This proves the first inequality.
+For the second apply this bound at $z=y_j/h$ when $y_j\le h$.
+Above $h$ the change from $y_j$ to $h^\delta y_j^\sigma$
+is nonpositive. For $x_j>h$ the loss
+$x_j-h^\delta x_j^\sigma$ is at most
+$\delta x_j\log(x_j/h)\le\delta x_j^2/(eh)$, and below $h$
+there is no loss. Since
+$\sum_j x_j^2\le 2M/((\nu+1)(\nu+2))\le2h X$, the two errors
+total at most $\delta X(25/(19e\sigma)+2/e)<0.063 X$.
+
+\emph{The volume scale.}
+For $t>0$ write
+\[
+       B(t)=\frac{d}{\nu+\sqrt{\nu^2+3(d+2)t^{2/d}}}.
+\]
+We have $R^2P_t=4\Gamma(\nu+1)^{2/\nu}t^{2/d}$ and
+$\Gamma(\nu+1)^{1/\nu}\le(\nu+1)/2$ for $\nu\ge1$ by the
+proof of \cite[Lemma~5.3]{Sums}. As $P_M=1$, we have
+$A\ge X B(M)$ by Theorem~\ref{ht:comparison} and
+\eqref{ds:volume}. For $X\ge9/2$ this gives
+\[
+       A\ge Y:=\frac{\sqrt{1+24X}-1}{12},\qquad X=Y(1+6Y)
+\]
+since $M^{2/d}\le M$ and $3(d+2)M\le24\nu^2 X$.
+For $9/2\le X\le6$ we have $Y>1/2+0.063 X$ by concavity
+and the two endpoint values. Thus $G_1\ge A-1/2>0.063 X$
+by \eqref{ds:integral}, and \eqref{ds:power} suffices.
+
+\emph{The range $X\ge6$.}
+Here $Y>0.9$. We repeat the last integral estimate of
+Theorem~\ref{ht:below} with $0<a\le1$ and with any $C$
+satisfying $d_U(E)\ge-C L_{0,d}E_1(U,1)$ on $(0,1]$.
+Besides the choice $C=C_d$ of Lemma~\ref{un:count}
+we may use $C=6(1+6Y)/19$ since
+$d_U(E)\ge-6M/19$ by Blanchi's estimate and $A/X\ge Y/X$.
+With $b=\sigma(ah)^{\sigma-1}$ we obtain
+\[
+  L_{\sigma,d} E_\sigma(U,1)\ge b A
+       \big[1-\delta(7I+aC/\sigma)\big],
+ \qquad I=\int_0^{1-ah}\frac{E^\nu}{1-E}\,dE.
+\]
+We verify that this exceeds $0.525$ and apply \eqref{ds:integral}.
+
+For $0.9\le Y\le4$ use $a=1$. The bound for $J(\nu)$
+in Theorem~\ref{ht:below} gives $I\le\log 2$,
+since $J\ge1+\log(1/(2h))$ and the omitted tail
+in $J$ is at most $1-h$.
+Thus the lower bound is at least
+\[
+ \frac{19}{20}Y\left[1-\frac1{20}
+       \left(7\log 2+\frac{120(1+6Y)}{361}\right)\right]>0.525 .
+\]
+The last inequality follows at both ends and then by concavity.
+For $Y\ge4$ take $a=1/10$, so $I<2.051$ as proved there.
+Now $b\ge1$ because $ah\le1/20$ and
+$-\log\sigma\le\delta/\sigma$. For $4\le Y\le25$ use
+\[
+ Y\left[1-\frac1{20}
+        \left(7\cdot2.051+\frac{12(1+6Y)}{361}\right)\right]>0.525 ,
+\]
+again by the two endpoints and concavity. Finally for $Y\ge25$
+use $C=C_d$. The linear bound for $7I+aC_d/\sigma$
+at the end of Theorem~\ref{ht:below} is at most
+$7\cdot1.934+2\cdot57.3/19<19.57$,
+so $Y(1-19.57/20)>0.525$.
+
+\emph{The remaining range $X<9/2$.}
+We use the cutoff and trapezoid argument of
+\cite[Lemma~5.3]{Sums} with our volume estimate.
+Keep $n$ equal to the number of eigenvalues below one.
+At the auxiliary energy $P_n$ the estimate yields
+\[
+ \sum_{j=1}^n\lambda_j(U)
+ \ge nP_n-\sum_j(P_n-\lambda_j(U))_+
+ \ge P_n\left(\frac{nd}{d+2}+nh B(n)\right).
+\]
+The trapezoid inequality for the concave function $P_t$ on
+$[0,n]$ gives $\sum_{j=1}^n P_j\le P_n(nd/(d+2)+1/2)$. Hence
+\begin{equation}\label{ds:rank}
+ G_1\ge \sum_{j=1}^n(\lambda_j(U)-P_j)
+       \ge P_n\big(nh B(n)-1/2\big),\qquad
+       P_n=(nh/X)^{2/d}.
+\end{equation}
+Both $P_n$ and $nB(n)$ increase in $n$.
+For $d=2$ we have $M<9$. When $n\ge9$ this yields
+\[
+ G_1\ge\frac nM\,\frac{\sqrt{1+12n}-7}{12}
+        >0.284>0.063 X .
+\]
+When $3\le n\le8$ use the table in the proof of
+\cite[Lemma~5.5]{Sums}. Its lower bounds on
+$R^2\sum_{j=1}^n\lambda_j(U)$ are respectively
+$29.2,47.0,68.4,93.6,122.2,154.5$, each greater than
+$2n(n+1)+n$. As $R^2=4M<36$ and $R^2\sum_{j=1}^n P_j=2n(n+1)$,
+this gives $G_1>0.02 n$. Both cases follow by \eqref{ds:power}.
+
+For $d\ge3$ we may assume $X<5/2$. Indeed for $5/2\le X<9/2$
+we have
+\[
+ X B(M)\ge\frac{X}{1/2+\sqrt{1/4+(5/3)(5X/2)^{2/3}}}>0.8.
+\]
+Indeed both $(d+2)/d^2$ and $M^{2/d}$ decrease with $d$
+here, the latter since $\log M>d/(d+2)$ for $M=(d+2)X/2$.
+The quotient on the right increases with $X$.
+Thus $G_1>0.3>0.063X$.
+
+For $d\ge4$ use $n\ge d+1$, so $nh\ge5/3$ and
+$P_n>\sqrt{2/3}$. Since $(d+1)^{2/d}\le\sqrt5$,
+\[
+ B(d+1)\ge\big(1/2+\sqrt{1/4+18\sqrt5/16}\big)^{-1}>0.46 .
+\]
+Hence \eqref{ds:rank} exceeds $0.16$.
+For $d=3$ and $n\ge5$, use $P_n>(4/5)^{2/3}>0.8$ and
+$B(5)>1/(1/2+\sqrt{1/4+5})>0.358$ by $5^{2/3}<3$.
+This gives more than $0.8(2\cdot0.358-1/2)>0.16$.
+Both cases suffice since $0.063X<0.16$.
+For $d=3,n=4$, we have $P_4>(16/25)^{2/3}>0.74$
+and $B(4)>0.382$ by $4^{2/3}<2.52$.
+Thus \eqref{ds:rank} exceeds $0.74(1.6\cdot0.382-1/2)>0.08$.
+Apply the first estimate of \eqref{ds:power}.
+
+This proves strict comparison whenever some eigenvalue lies below one. The case $n=0$ was treated above. For orders above one integrate the order-one comparison
+by Riesz iteration, observing strictness on a positive length
+energy interval whenever $k^2>P_1$.
+\end{proof}
+
+\section{A lower count from the Dirichlet heat loss}\label{lc:section}
+
+\begin{theorem}\label{lc:main}
+For every open $U\subset\mathbb R^d$ of finite positive volume,
+$d\ge1$ and $k>0$, let $N_U^<(k^2)$ count the Dirichlet
+eigenvalues strictly below $k^2$. Then
+\begin{equation}\label{lc:bound}
+ L_{0,d}|U|k^d-N_U^<(k^2)
+       \le 32 L_{0,d} k^d D_U\!\left(\frac{d+2}{12k^2}\right).
+\end{equation}
+\end{theorem}
+
+We use the phase coordinates of \cite{Blanchi,Phase} for a lower
+estimate. The auxiliary paths have two free ends. This removes the
+endpoint cost even when the dimension of the transverse space tends
+to infinity. A spatial factor in the trial map takes care of the
+Dirichlet condition.
+
+\subsection{A lower estimate with two free ends}
+Let $F$ be a real positive definite symmetric $m\times m$ matrix,
+$L(t)$ a continuous real symmetric matrix on $[0,b]$, $b>0$.
+Write $n_-$ for the strict negative index on $H^1((0,b);\mathbb R^m)$
+of the form
+\[
+              \int_0^b (|u'|^2-\langle u,L(t)u\rangle)\,dt .
+\]
+For a self-adjoint matrix $C$ let $C_-=(-C)_+$.
+
+\begin{lemma}\label{lc:free}
+With no sign assumption on $L$,
+\[
+ \pi n_-\ge\int_0^b
+  \left(\operatorname{Tr} F-
+  \operatorname{Tr}\left[F^{-1/2}(L(t)-F^2)F^{-1/2}\right]_-\right)dt .
+\]
+\end{lemma}
+\begin{proof}
+Use a real parameter $\lambda$ and solve
+$u'=p$, $p'=-(L+\lambda I)u$ from arbitrary initial $u(0)$
+and $p(0)=0$. On complexifying, the coordinates
+\[
+ z_\pm=F^{-1/2}p\pm iF^{1/2}u
+\]
+satisfy $z_+=\mathcal U(t,\lambda)z_-$ for a unitary matrix.
+Indeed $\langle u,p\rangle$ remains real, hence the norms agree,
+and $z_-=0$ forces both $u$ and $p$ to vanish.
+At $t=0$ we have $\mathcal U=-I$. Write
+$C=F^{-1/2}(L+\lambda I-F^2)F^{-1/2}$.
+As $z_\pm'=\pm iFz_\pm+\tfrac i2 C(z_+-z_-)$, we get
+\[
+ -i\mathcal U^*\partial_t\mathcal U
+   =\mathcal U^* F\mathcal U+F+
+       \tfrac12(I-\mathcal U)^* C(I-\mathcal U).
+\]
+Choose the continuous argument of $\det\mathcal U$ starting at $m\pi$,
+and let $\phi$ denote half that argument. Its derivative in $t$
+is half the trace on the left, as for the generator in the proof of \cite[Proposition~2.3]{Phase}. Thus
+$\partial_t\phi\ge\operatorname{Tr} F-\operatorname{Tr} C_-$,
+since $\|I-\mathcal U\|\le 2$.
+
+To evaluate the turns, keep $b$ fixed and vary $\lambda$.
+For $\lambda$ sufficiently negative, $L+\lambda I<0$ throughout.
+For $t>0$ the terminal data are then a graph $p=K u$ with
+$K$ symmetric positive definite, by integration by parts
+and polarization. Its eigenangles in the unitary coordinates lie
+in $(0,\pi)$, since the corresponding eigenvalues are
+$(r+i)/(r-i)$ for $r$ in the spectrum of $F^{-1/2}K F^{-1/2}$.
+Thus $\phi(b,\lambda)$ is half the sum of principal arguments in
+$(-\pi,\pi)$, by continuity from $t=0$.
+
+At the fixed right endpoint the eigenangles increase through
+every crossing of $-1$ as $\lambda$ increases. In fact, with a
+dot denoting differentiation in $\lambda$ at fixed initial data,
+\[
+ \begin{aligned}
+ z_-(b)^*(-i\mathcal U^*\partial_\lambda\mathcal U)(b,\lambda)z_-(b)
+ &=2(p^*\dot u-u^*\dot p)(b)
+   =2\int_0^b |u|^2\,dt .
+ \end{aligned}
+\]
+The first identity follows by differentiating $z_+=\mathcal U z_-$
+and the second by the equation. The generator is therefore positive
+definite. At a multiple crossing its compression gives the first
+derivatives of the angles, by taking a local Hermitian logarithm
+and differentiating on the eigenspace. The matrices are analytic
+in $\lambda$ by iteration of the integral equation.
+A crossing of $-1$ means $p(b)=0$, so its multiplicity is the
+Neumann eigenvalue multiplicity. Each such crossing increases
+the difference between $\phi(b,\lambda)$ and half the sum of
+principal arguments by $\pi$ per eigenvalue.
+Thus at negative $\lambda$ off the spectrum,
+$\phi(b,\lambda)\le m\pi/2+\pi n_-$.
+Let $\lambda$ increase to zero from below. Since
+$\phi(0,\lambda)=m\pi/2$, integration in $t$ proves the lemma,
+also when zero is an eigenvalue.
+\end{proof}
+
+\subsection{The Dirichlet trial}
+\begin{proof}[Proof of Theorem~\ref{lc:main}]
+By dilation take $k=1$. Fix a real $v\in C_c^\infty(U)$, extended
+by zero, and put $c=\pi/2$, $w=\sin(cv)$ and $W=w^2$.
+Use one axial coordinate $t$ and $n=d-1$ transverse coordinates
+$y$. By translation take the support in $0<t<b$. For
+$0<\epsilon<1$ let $\Omega=\{p\in\mathbb R^n:1-|p|^2>\epsilon\}$,
+let $F$ multiply by $f(p)=\sqrt{1-|p|^2}$ on $L^2(\Omega)$,
+and let $J$ be the isometry given by extension by zero followed by the unitary
+inverse Fourier transform. For $n=0$ use a single point of mass one
+and $F=J=I$. Real coordinates in frequency correspond to the
+fixed space of $g(p)\mapsto\overline{g(-p)}$.
+Define, at each $t$,
+\[
+ T=J^* W J,\quad Q=c^2J^*|\nabla v|^2 J,\quad
+ L=\operatorname{Re}(F^2 T)-Q,\qquad
+ \operatorname{Re}B=(B+B^*)/2 .
+\]
+Here $0\le T\le I$ and $T,Q$ are positive trace class,
+continuous in trace norm, by the Hilbert--Schmidt kernels of
+$wJ$ and $(\nabla v)J$.
+
+For any finite-dimensional real transverse space of such frequencies
+and every $H^1$ path $u$ in it, take $w Ju$ as trial function in
+$H^1_0(U)$. Its support is compact in $U$ regardless of the two
+endpoint values of $u$. The axial derivative satisfies
+\[
+ |\partial_t(w Ju)|^2
+ \le |Ju'|^2+c^2|\partial_t v|^2|Ju|^2
+\]
+by the sine and cosine identity. Transverse integration by parts gives
+\[
+ \int_{\mathbb R^n} (|w Ju|^2-|\nabla_y(w Ju)|^2)\,dy
+ =\operatorname{Re}\langle Ju,WJ F^2 u\rangle
+                      -\int_{\mathbb R^n}|\nabla_y w|^2|Ju|^2\,dy .
+\]
+Thus the Dirichlet form minus the squared norm on the trial is
+at most $\int_0^b (|u'|^2-\langle u,L u\rangle)\,dt$.
+A strictly negative space for the latter maps injectively into
+one for the former.
+
+\paragraph{Cancellation in finite dimension.}
+Let $P$ be a finite-rank orthogonal projection preserving the
+real structure and use subscripts $P$ for compression. Set
+\[
+ K=\tfrac12[F,[F,T]],\qquad
+ L=FTF+K-Q,\qquad E_P=(FTF)_P-F_P T_P F_P .
+\]
+Use Lemma~\ref{lc:free} with $F_P,L_P$. Since $0\le T_P\le I$,
+\[
+ \begin{aligned}
+ F_P^{-1/2}(L_P-F_P^2)F_P^{-1/2}
+ &= -F_P^{1/2}(I-T_P)F_P^{1/2}
+       +F_P^{-1/2}(K_P+E_P-Q_P)F_P^{-1/2}.
+ \end{aligned}
+\]
+The trace of the negative part is subadditive by its variational
+formula. The first term therefore leaves precisely
+$\operatorname{Tr}F_P T_P$ in the lower bound after subtracting
+its cost from $\operatorname{Tr}F_P$.
+
+Take increasing such projections tending strongly to the identity,
+using a real orthonormal basis. At fixed $\epsilon$ the compressed
+inverse square roots extended by zero converge strongly to $F^{-1/2}$
+and are uniformly bounded by $\epsilon^{-1/4}$, by continuous
+functional calculus on $\{0\}\cup[\sqrt\epsilon,1]$.
+We have $\|E_P\|_1\to0$ in trace norm since both terms converge
+in trace norm to $FTF$, by finite-rank approximation of $T$.
+The same convergence applies to the remaining products, and the
+trace of the negative part is Lipschitz in trace norm. All terms
+after cancellation are dominated by a constant depending on
+$\epsilon$ times $\operatorname{Tr}(T+Q)$, integrable in $t$.
+Thus
+\begin{equation}\label{lc:raw}
+ \pi N_U^<(1)\ge\int_0^b
+   \left(\operatorname{Tr} FT-\operatorname{Tr} F^{-1}Q
+            -\tfrac12\|F^{-1/2}K F^{-1/2}\|_1\right)dt.
+\end{equation}
+Here the last factor $1/2$ follows from
+$\operatorname{Tr}F^{-1}K=0$ by cyclicity, so both parts have
+equal trace.
+
+\paragraph{The transverse commutator.}
+For $n\ge1$ put $d\mu(p)=dp/(2\pi)^n$ and
+\[
+ B_j(r)=\int_\Omega f(p)^{2j-1} e^{-2rf(p)}\,d\mu(p),
+                     \qquad j=0,1.
+\]
+The Fourier kernel of $F^{-1/2}K F^{-1/2}$ has the factor
+$(f(p)-f(q))^2/(2\sqrt{f(p)f(q)})$ multiplying the kernel of $T$.
+Write
+\[
+ (f(p)-f(q))^2=(f(p)^2-f(q)^2)
+     \int_0^\infty (f(p)-f(q))e^{-r(f(p)+f(q))}\,dr .
+\]
+In the Fourier integral of $W$ the first difference amounts to
+replacing $W(y)$ by $i(p+q)\cdot\nabla_y W(y)$ since
+$i(p+q)\cdot i(p-q)=|q|^2-|p|^2$.
+For each $y,r$, splitting both $p+q$ and $f(p)-f(q)$ gives four
+rank-one kernels, each of trace norm before the factor $1/2$
+at most $|\nabla_y W(y)|\sqrt{B_0(r)B_1(r)/n}$.
+Indeed the two factors have weights $f^{1/2}e^{-rf}$ and
+$f^{-1/2}e^{-rf}$ respectively, and a scalar product with
+$p$ or $q$ on either side costs at most $1/\sqrt n$ times
+the vector length by rotational symmetry and $|p|\le1$.
+All integrals here converge absolutely in trace norm at fixed
+$\epsilon$, by exponential decay. Hence
+\[
+ \tfrac12\|F^{-1/2}K F^{-1/2}\|_1
+ \le \frac{\|\nabla_y W\|_{L^1}}{\sqrt n}
+                 \int_0^\infty\sqrt{B_0(r)B_1(r)}\,dr .
+\]
+Cauchy--Schwarz with weights $r^{-1/2},r^{1/2}$, followed by
+integration in $r$ and enlargement to the full unit ball, gives
+\[
+ \begin{aligned}
+ \int_0^\infty\sqrt{B_0 B_1}\,dr
+ &\le\frac{\sqrt\pi}{2\sqrt2}
+                 \sqrt{L_{-3/4,n}L_{-1/4,n}}
+ \le\frac34 L_{-1/2,n}.
+ \end{aligned}
+\]
+Indeed for $\alpha>-1$ the integral of $f^{2\alpha}$ on the unit
+ball with measure $d\mu$ equals $L_{\alpha,n}$ by the beta
+integral. Gamma log convexity bounds the ratio of the geometric
+mean to $L_{-1/2,n}$ by
+$\sqrt{\Gamma(1/4)\Gamma(3/4)}/\Gamma(1/2)=2^{1/4}$,
+and $\sqrt\pi/2^{5/4}<3/4$.
+
+\paragraph{The constant.}
+The traces of $FT$ and $F^{-1}Q$ are the corresponding spatial
+integrals of $W$ and $c^2|\nabla v|^2$ times the integrals of
+$f$ and $1/f$ over $\Omega$ with measure $d\mu$, respectively,
+by the squared Hilbert--Schmidt norms. Send $\epsilon$ to zero
+in their coefficients in \eqref{lc:raw}. Since
+$L_{1/2,n}=\pi L_{0,d}$ and $L_{-1/2,n}=d L_{1/2,n}$, we get
+\[
+ |U|-\frac{N_U^<(1)}{L_{0,d}}
+ \le \int_U(1-W)+d c^2\int_U|\nabla v|^2+
+            \frac{3d}{4\sqrt n}\int_U|\nabla_y W|.
+\]
+For $d=1$ omit the last term throughout, as $K=0$.
+Let $s=(d+2)/12$, $X=\|1-v\|_{L^2(U)}$ and
+$Y=\sqrt s\|\nabla v\|_{L^2(U)}$. Since
+$|\cos(cv)|\le c|1-v|$, we have
+$1-W\le c^2|1-v|^2$ and
+$|\nabla_y W|\le 2c^2|1-v|\,|\nabla v|$.
+Use $d/s\le12$ and $d/\sqrt{ns}\le\sqrt{12}$ for $d\ge2$.
+The last bound for the deficit is at most
+\[
+ c^2(X^2+12Y^2+3\sqrt3\,XY)\le 32(X^2+Y^2),
+\]
+as $X^2+12Y^2+3\sqrt3\,XY\le (51/4)(X^2+Y^2)$.
+Take the infimum over $v$ by density to finish the proof.
+\end{proof}
+
+\subsection{The signed deficits at all orders}
+
+Recall $E_0(U,k)=d_U(k^2)/(L_{0,d}k^d)$, with the closed count.
+
+\begin{corollary}\label{lc:all}
+For every open $U\subset\mathbb R^d$ of finite positive volume, $d\ge1$, $k>0$
+and $\sigma\ge0$, set $s_\sigma=(d+2\sigma)/(12k^2)$. Then
+\[
+       -616 D_U(s_\sigma)\le E_\sigma(U,k)\le 32 D_U(s_\sigma).
+\]
+\end{corollary}
+\begin{proof}
+For $\sigma\ge1$ use Theorem~\ref{ht:comparison}. Take
+$0\le\sigma<1$. If $\sigma>0$ use the beta integral to write
+\[
+ E_\sigma(U,k)=\mathbb E\,E_0(U,k\sqrt Z),\qquad
+                Z\sim\operatorname{Beta}(d/2+1,\sigma).
+\]
+For $\sigma=0$ take $Z=1$. In either case
+$\mathbb E(1/Z)=(d+2\sigma)/d$.
+
+To prove the upper bound, keep the same compact test $v$ at all
+frequencies. Choose its axial direction so that
+$\|\nabla_y v\|_2^2\le (d-1)\|\nabla v\|_2^2/d$ by averaging over
+the coordinate axes. At frequency $k\sqrt Z$ the gradient square
+and variation terms in the bound following \eqref{lc:raw}
+acquire factors $1/(k^2 Z)$ and $1/(k\sqrt Z)$ by dilation.
+The bound for the strict count applies to the closed count as well.
+Taking expectations and using
+$\mathbb E Z^{-1/2}\le\sqrt{\mathbb E Z^{-1}}$ gives
+\[
+ E_\sigma(U,k)\le c^2\left(
+ X^2+\frac{d+2\sigma}{k^2}\|\nabla v\|_2^2
+             +\frac{3\sqrt{d+2\sigma}}{2k}X\|\nabla v\|_2\right)
+\]
+with $c=\pi/2$ and $X=\|1-v\|_{L^2(U)}$. The last term is
+unnecessary in dimension one. Use the preceding quadratic
+estimate with $Y=\sqrt{s_\sigma}\|\nabla v\|_2$ and take the
+infimum.
+
+For the other direction the interval count suffices in dimension
+one. In $d\ge2$ Lemma~\ref{un:count} applied to $kU$ at energy
+$Z$ gives $E_0(U,k\sqrt Z)\ge-C_d Z^{-1/2} E_1(U,k)$.
+Use $E_1(U,k)\le 7D_U(s_1)$ and
+$D_U(s_1)\le(s_1/s_\sigma)D_U(s_\sigma)$ from the variational
+formula. The resulting factor is bounded by
+\[
+  7C_d\,\frac{d+2}{\sqrt{d(d+2\sigma)}}
+       \le 7\left(12\frac{d+2}{d}
+                       +32\sqrt{\frac{2(d+2)}d}\right)\le616 .
+\]
+\end{proof}
+
+\section{Individual ranks and simultaneous estimates at all orders}\label{rk:section}
+
+The comparison with the heat loss also gives information at order
+zero. In this section $d\ge2$, $\nu=d/2$ and $P_x$ denotes the
+Weyl prediction from Section~\ref{ds:section}. Recall that
+\cite[Corollary~1.6]{Sums} gives a surface-order improvement
+for infinitely many individual Dirichlet eigenvalues.
+
+
+\begin{theorem}\label{br:main}
+For every open $U$ of finite positive volume in dimension $d\ge2$
+and every real $N\ge 2^{24}$ put
+\[
+            P_x=\left(\frac{x}{L_{0,d}|U|}\right)^{2/d}\quad(x\ge0),\qquad
+            \eta=\frac{D_U((d+2)/(12P_{16N}))}{64|U|}.
+\]
+Then $\eta\ge N^{-1/d}/640$.
+There is a family of disjoint blocks of consecutive integers in
+$[N,16N]$, each containing at least $N\eta/2$ integers,
+with at least
+\[
+                   N/3200
+\]
+integers altogether, having the following properties.
+For every integer $j$ in these blocks,
+\[
+                       \lambda_j(U)>P_{j(1+\eta)} .
+\]
+At every $E\in[P_j,P_{j(1+\eta)}]$ simultaneously
+\begin{equation}\label{br:all}
+    E_\sigma(U,\sqrt E)\ge \tfrac1{17} E_1(U,\sqrt E)>0
+                        \qquad(\sigma\ge0),
+\end{equation}
+and the Dirichlet Riesz sum $\sum_j(E-\lambda_j)_+^\sigma$ is strictly smaller than the discrete
+Weyl sum $\sum_{j\ge1}(E-P_j)_+^\sigma$ for every $\sigma\ge0$.
+At order zero use the closed counts for both sequences.
+\end{theorem}
+
+\begin{proof}
+Write $V=|U|$, $s_x=(d+2)/(12P_x)$, $z_x=D_U(s_x)/V$.
+For $x\ge1$ the ball comparison \eqref{ds:volume} and the
+gamma estimate of Section~\ref{ds:section} give
+\begin{equation}\label{br:z}
+ z_x\ge \frac{d}{\nu+\sqrt{\nu^2+3(d+2)x^{2/d}}}
+                  \ge\tfrac25 x^{-1/d},
+\end{equation}
+since $3(d+2)/d^2\le3$. For $N\le x\le16N$ we thus have
+$z_x\ge z_{16N}=64\eta\ge N^{-1/d}/10$ by monotonicity. Set
+\[
+ H(E)=\int_0^E d_U(t)\,dt=L_{1,d}E^{\nu+1} E_1(U,\sqrt E).
+\]
+Theorem~\ref{ht:comparison} used at the two cutoffs with
+$r=(d+2)/(12E)$ yields
+\begin{equation}\label{br:ratio}
+ H(t)\le(6+t/E)(t/E)^\nu H(E)\le7(t/E)^\nu H(E)
+                    \qquad(0<t\le E).
+\end{equation}
+
+\emph{Record energies.}
+Let $\beta=(\nu+1)/8$,
+$f(x)=\log(H(P_x)/P_x^\beta)$ and $m(x)=\max_{0<y\le x} f(y)$.
+The maximum exists since $f(y)\to-\infty$ at zero.
+Both functions are locally Lipschitz on $(0,\infty)$.
+On the interval $[9N/8,16N]$ the running maximum increases by
+at least
+\[
+ \frac{\nu-\beta}{\nu}\log(128/9)-\log 7
+      \ge \tfrac34\log(128/9)-\log7>1/25 ,
+\]
+by \eqref{br:ratio} applied to every $y\le9N/8$ at $E=P_{16N}$.
+The last comparison follows from $(128/9)^3>(7\cdot25/24)^4$.
+
+Let $B$ be the set of $x\in(9N/8,16N)$ where $P_x$ is not an
+eigenvalue, both derivatives exist and $m'(x)>0$. There $m=f$
+and $m'=f'$, since $m$ is locally constant where $m>f$.
+Use Theorem~\ref{lc:main} and $H(P_x)\ge xP_x z_x/(\nu+1)$ to get
+\[
+ xf'(x)=\frac{P_x d_U(P_x)}{\nu H(P_x)}-\frac\beta\nu
+   \le 32\,\frac{\nu+1}{\nu}\le64.
+\]
+Since $m$ is nondecreasing, integration gives
+\begin{equation}\label{br:mass}
+   \int_B \frac{dx}{x}\ge\frac1{1600}.
+\end{equation}
+
+At such an $x$, put $E=P_x$. Then
+$d_U(E)\ge\beta H(E)/E$ and $H(t)\le(t/E)^\beta H(E)$
+for $0<t<E$. Thus $E_0(U,\sqrt E)\ge E_1(U,\sqrt E)/8$.
+For $0<\sigma<1$, integrate the derivative of
+$H(t)-(t/E)^\beta H(E)$ against $\sigma(E-t)^{\sigma-1}$.
+Integration by parts gives a nonnegative integral since the
+difference is nonpositive, vanishes at the endpoints and is
+$O(E-t)$ at the upper one. By the beta integral,
+\[
+ E_\sigma(U,\sqrt E)\ge
+       \frac{\Gamma(1+\beta)\Gamma(\nu+1+\sigma)}
+            {\Gamma(\beta+\sigma)\Gamma(\nu+2)} E_1(U,\sqrt E)
+       \ge \tfrac18 E_1(U,\sqrt E).
+\]
+The ratio is increasing by log convexity and has value $1/8$
+at zero. For $\sigma\ge1$, Theorem~\ref{ht:comparison}
+and monotonicity of the loss give a factor $1/7$ at all energies.
+
+\emph{Persistence to the left.}
+For $x\in B$ and $(1-2\eta)x\le y\le x$ put $r=P_y/P_x$.
+By monotonicity of the unnormalized sums, for $0\le\sigma\le1$
+\[
+ r^{\nu+\sigma} E_\sigma(U,\sqrt{P_y})
+ \ge E_\sigma(U,\sqrt{P_x})-V(1-r^{\nu+\sigma})
+ \ge \tfrac1{16} E_1(U,\sqrt{P_x}).
+\]
+Indeed $1-r^{\nu+\sigma}\le1-(y/x)^2\le4\eta\le z_x/16$.
+By the record property $H(P_y)\le H(P_x)$. As
+$r\ge1-2\eta\ge31/32$,
+division gives the factor $r^{1-\sigma}/16\ge1/17$ in
+\eqref{br:all} at $P_y$.
+
+Each integer $j\in[(1-2\eta)x,(1-\eta)x]$ belongs to $[N,16N]$
+since $(1-2\eta)9/8>1$.
+It satisfies $j(1+\eta)\le x$ and
+$j>N_U(P_x)$ since $x-N_U(P_x)\ge xz_x/8$. This proves the
+rank bound and \eqref{br:all} on the stated energy interval.
+The union of these real intervals of indices over $x\in B$
+has components of length at least $N\eta\ge 2$.
+It contains $(1-\eta)B$ and lies in $[N,16N]$.
+Each component contributes at least half its length in integers.
+As $|B|\ge(9N/8)\int_B dx/x$, \eqref{br:mass} gives at least
+$(1-\eta)9N/(16\cdot1600)>N/3200$ integers in total.
+
+\emph{Discrete comparison.}
+Write $E=P_y$ with $y\ge N$ as above. For $0\le\sigma\le1$,
+the integral of the Weyl summand over real indices minus its
+sum over positive integers is at most $E^\sigma$ by monotonicity,
+also with the closed count at zero. By \eqref{br:all}, the unnormalized
+deficit $L_{\sigma,d}E^{\nu+\sigma}E_\sigma(U,\sqrt E)$ is at least
+$E^\sigma y z_y/(17(\nu+1))$, since $L_{\sigma,d}\ge L_{1,d}$.
+If $\nu\le5\log y$ this exceeds $E^\sigma$, by
+$\tfrac25\sqrt y>17(1+5\log y)$ for $y\ge2^{24}$.
+In the other case $\nu>5\log y>32$. By Faber--Krahn and the
+ball bound $R^2\lambda_1(B_R)\ge\nu^2$ (integrate the divergence
+of $x|u|^2$ and apply Cauchy--Schwarz), Stirling's upper bound gives
+\[
+ \frac{\lambda_1(U)}{P_1}\ge
+      \frac{\nu^2}{4\Gamma(\nu+1)^{2/\nu}}
+      \ge\frac{e^2}{4}(2\pi\nu)^{-1/\nu}
+              \exp(-1/(6\nu^2))>e^{1/5}>y^{1/\nu}.
+\]
+Thus no Dirichlet mode occurs and the Weyl sum is positive.
+For orders above one use Theorem~\ref{ds:main}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Polya} G. P\'olya, \emph{Mathematics and plausible reasoning, Vol. II: Patterns of plausible inference}, Princeton University Press, Princeton, 1954.
+\bibitem{Berezin} F. A. Berezin, \emph{Covariant and contravariant symbols of operators}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{36} (1972), 1134--1167.
+\bibitem{Blanchi} L. Blanchi, \emph{Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers}, \href{https://hexagonmath.org/2612.03994v2}{Hexagon 2612.03994v2} (2026).
+\bibitem{Phase} D. Goel, \emph{Each Lipschitz Drum Obeys P\'olya's (1954) Conjecture at High Enough Frequencies, and One Index Threshold Serves All Convex 3D Bodies}, Zenodo, version 1 (2026), \href{https://doi.org/10.5281/zenodo.25655099}{doi:10.5281/zenodo.25655099}.
+\bibitem{Boundary} D. Goel, \emph{High-frequency Dirichlet P\'olya inequalities for sets of finite perimeter and stacks of convex sections}, companion manuscript (2026).
+\bibitem{FL} R. L. Frank and S. Larson, \emph{Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains}, \href{https://doi.org/10.1002/cpa.70019}{Comm. Pure Appl. Math. \textbf{79} (2026), 762--822}. Numbering follows \href{https://arxiv.org/abs/2410.04769v2}{arXiv:2410.04769v2}.
+\bibitem{Sums} D. Goel, \emph{P\'olya's (1954) conjecture holds for sums of Dirichlet eigenvalues on every finite-volume open set}, \href{https://hexagonmath.org/2612.08079v1}{Hexagon 2612.08079v1} (2026).
+\end{thebibliography}
+\end{document}
