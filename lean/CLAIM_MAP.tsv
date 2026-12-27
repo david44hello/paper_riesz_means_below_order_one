@@ -1,0 +1,18 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Lemma 3.1 — Optimal scalar multiplier coefficient for a ≥ 1 and δ ≥ 0	Section 3	Drum.Paper.lemma_3_1	PROVED	Proved in the library without additional hypotheses. Outside the registry comparison.	no
+Theorem 3.2 — Two-sided comparison with variational loss for k > 0 and σ ≥ 1	Section 3	Drum.Paper.theorem_3_2	PROVED	No extra hypotheses.	yes
+Corollary 3.3 — Heat trace comparison for t > 0	Section 3	Drum.Paper.corollary_3_3	PROVED	No extra hypotheses.	yes
+Lemma 4.1 — Closed count and transverse translations for d ≥ 2 and E > 0	Section 4	Drum.Paper.lemma_4_1	PROVED	Proved in the library without additional hypotheses. Outside the registry comparison.	no
+Lemma 5.1 — Count gap bound with constant below 58 for d ≥ 2 and 0 < E ≤ 1	Section 5	Drum.Paper.lemma_5_1	PROVED	Proved in the library without additional hypotheses. Outside the registry comparison.	no
+Theorem 6.1 — Positive comparison with the normalized first-order deficit for k > 0 and 19/20 ≤ σ ≤ 1	Section 6	Drum.Paper.theorem_6_1	PROVED	No extra hypotheses.	yes
+Theorem 1.1 — Strict semiclassical bound for k > 0 and σ ≥ 19/20	Section 1	Drum.Paper.theorem_1_1	PROVED	No extra hypotheses.	yes
+Theorem 7.1 — Discrete comparison for d ≥ 2, k > 0 and σ ≥ 19/20, strict above the first prediction	Section 7	Drum.Paper.theorem_7_1	PROVED	No extra hypotheses.	yes
+Lemma 8.2 — Free-end phase inequality for the strict negative index, with F = R²	Section 8	Drum.Paper.lemma_8_2	PROVED	Proved in the library without additional hypotheses. Outside the registry comparison.	no
+Theorem 8.1 — Strict count lower bound at energy k² for k > 0	Section 8	Drum.Paper.theorem_8_1	PROVED	No extra hypotheses.	yes
+Corollary 8.3 — Signed deficit bounds for k > 0 and σ ≥ 0	Section 8	Drum.Paper.corollary_8_3	PROVED	No extra hypotheses.	yes
+Theorem 9.1 — Improved rank blocks for d ≥ 2 and real N ≥ 2²⁴	Section 9	Drum.Paper.theorem_9_1	PROVED	No extra hypotheses.	yes
+Proposition A5.1 — Obstacle estimates for d ≥ 2 and σ > 0, with a truncated half-space condition for the lower estimate	Section A5	Drum.Paper.proposition_A5_1	PROVED	No extra hypotheses.	yes
+Theorem A1.2 — Flat families for d ≥ 2, lower limits and equality criteria at positive parameters	Section A1	Drum.Paper.theorem_A1_2	PROVED-GIVEN	Explicit hypotheses are ∀ d, 2 ≤ d → Moving.PointLaw d .content, ∀ d, 2 ≤ d → Moving.PointLaw d .trace.	yes
+Theorem A1.1 — Fixed finite-perimeter sets for d ≥ 2, lower limits and equality criteria for heat and positive Riesz orders	Section A1	Drum.Paper.theorem_A1_1	PROVED-GIVEN	Explicit hypotheses are ∀ d, 2 ≤ d → Moving.PointLaw d .content, ∀ d, 2 ≤ d → Moving.PointLaw d .trace.	yes
+Theorem A7.1 — Relative rank windows for flat families, d ≥ 2, b > 1 and 0 < ε < 1/2	Section A7	Drum.Paper.theorem_A7_1	PROVED-GIVEN	Explicit hypotheses are ∀ d, 2 ≤ d → Moving.PointLaw d .trace.	yes
+Corollary A7.2 — Fixed finite-perimeter sets for d ≥ 2 and b > 1, rank improvement by (1 − ε) times the perimeter correction for 0 < ε < 1/2	Section A7	Drum.Paper.corollary_A7_2	PROVED-GIVEN	Explicit hypotheses are ∀ d, 2 ≤ d → Moving.PointLaw d .trace.	yes
