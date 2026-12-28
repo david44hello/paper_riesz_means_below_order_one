@@ -1,9 +1,9 @@
 # A Positive Fraction of Every Drum's Modes Obeys Pólya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-26)  
+**Version:** `v3` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/XFBNG.VBRMG  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25666736  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25701028  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25660977
 
 ## Abstract
@@ -22,8 +22,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_riesz_
 
 ## Contents
 
-- `paper/riesz_means_below_order_one_v2.pdf`: the paper (v2, 32 pages).
-- `paper/riesz_means_below_order_one_v2.tex`: its LaTeX source.
+- `paper/riesz_means_below_order_one_v3.pdf`: the paper (v3, 32 pages).
+- `paper/riesz_means_below_order_one_v3.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization (see [`lean/README.md`](lean/README.md)).
 - `third_party/`: notices and license copies for preserved earlier grants and third-party libraries.
 - `LICENSE`, `NOTICE`: repository license and attribution notice.
