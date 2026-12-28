@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-27 23:54:46 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `bc29f979ac9dc0cfe4ee16e114496e59433971854f176844cdddc56a86e4632c`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-27 23:54:40 UTC** (signed by DigiCert, serial `0x20B6FFB6967896C249CAB308A1CDBE4E`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-27 23:54 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981910 at 2026-12-28 00:15:05 UTC** (block hash `00000000000000000001bab74db2f3675eff5a4432a346895c98f6d5a83ef9b1`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -2327,7 +2327,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `bc29f979ac9dc0cfe4ee16e114496e59433971854f176844cdddc56a86e4632c`) at **`2026-12-27 23:54:40 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `bc29f979ac9dc0cfe4ee16e114496e59433971854f176844cdddc56a86e4632c`) — **Pending Bitcoin confirmation — submitted 2026-12-27 23:54 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `bc29f979ac9dc0cfe4ee16e114496e59433971854f176844cdddc56a86e4632c`) — **Confirmed in Bitcoin block #981910 at `2026-12-28 00:15:05 UTC`** (block `00000000000000000001bab74db2f3675eff5a4432a346895c98f6d5a83ef9b1`).
 
 ## How Anyone Can Independently Verify This Proof
 
